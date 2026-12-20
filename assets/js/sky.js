@@ -78,9 +78,10 @@
     attribute vec4 origin;
     attribute vec4 tint;
     attribute float speed;
+    attribute vec2 offset;
     uniform float seconds;
-    uniform vec3 pointer;
     varying vec4 shade;
+    varying float gust;
     void main() {
       float depth = origin.z;
       float seed = origin.w;
@@ -95,18 +96,19 @@
       p.x += (age-.5)*326. - ((seed-.5)*.16+(depth-.5)*.07)*326.;
       p.x += 3.5*sin(w*.7)+depth*4.*cos(phase);
       p.y += 3.*sin(w)+depth*2.8*sin(phase)+1.5*sin(t*.29+origin.x*.03);
-      vec2 away = p-pointer.xy;
-      float d = length(away);
-      float gust = pointer.z * (1.-smoothstep(0.,115.,d));
-      p += (away + vec2(-away.y,away.x)*.4)/max(6.,d)*gust*(10.+depth*32.);
-      shade = vec4(tint.rgb*(1.+.08*sin(phase*1.7)+.13*gust),tint.a*life);
-      gl_PointSize = mix(1.65,2.1 + depth*1.5,smoothstep(.44,.9,tint.a)) + .5*gust;
+      // Offsets ride with the cloud, even while it is re-forming.
+      p += offset;
+      gust = smoothstep(0.,84.,length(offset));
+      vec3 light = tint.rgb*(1.+.08*sin(phase*1.7)) + vec3(.23,.17,.12)*gust;
+      shade = vec4(light,tint.a*life*(1.-.28*gust));
+      gl_PointSize = mix(1.65,2.1 + depth*1.5,smoothstep(.44,.9,tint.a)) + .16*gust;
       gl_Position = vec4(p.x/930.-1.,1.-p.y/423.,0.,1.);
     }`;
   const fragment = `
     precision highp float;
     uniform sampler2D landscape;
     varying vec4 shade;
+    varying float gust;
     void main() {
       vec2 p = vec2(gl_FragCoord.x,846.-gl_FragCoord.y);
       float base = mix(412.,315.,smoothstep(1250.,1374.,p.x));
@@ -117,10 +119,93 @@
       }
       float radius = length(gl_PointCoord-.5);
       float soft = 1.-smoothstep(.29,.5,radius);
-      float fade = smoothstep(0.,28.,base-p.y);
+      float fade = smoothstep(0.,mix(28.,110.,gust),base-p.y);
+      fade *= mix(1.,.06+.94*smoothstep(39.,135.,p.y),gust);
       float alpha = shade.a * soft * fade;
       gl_FragColor = vec4(shade.rgb*alpha,alpha);
     }`;
+
+  // Keep the sampled artwork static on the GPU. Only upload the moving offsets
+  // while a stroke is in flight. Momentum fades faster than the return to rest.
+  function createBreeze(gl, program, data) {
+    const offset = new Float32Array(data.length/9*2);
+    const impulse = new Float32Array(offset.length);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,offset,gl.DYNAMIC_DRAW);
+    const loc = gl.getAttribLocation(program,'offset');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+
+    function scatter({from,to,radius,burst}, elapsed) {
+      const dx = to.x-from.x, dy = to.y-from.y;
+      const distance = Math.hypot(dx,dy);
+      const speed = distance/Math.max(1,to.time-from.time);
+      const gain = burst ? 205 : (144+176*speed/(speed+.6))*(1-Math.exp(-distance/92));
+      if (!gain || Math.min(from.y,to.y)>412+radius || Math.max(from.y,to.y)<-radius) return;
+      const inv = 1/Math.max(1,distance);
+      const ux = dx*inv, uy = dy*inv;
+      let hit = false;
+      for (let i=0, k=0; i<data.length; i+=9, k+=2) {
+        // Match the shader's wind cycle so we hit particles at their current
+        // positions, including ones carried away by an earlier stroke.
+        const depth = data[i+2], seed = data[i+3];
+        const wind = elapsed*data[i+8]/49;
+        const cycle = Math.floor(.5+wind+(seed-.5)*.16+(depth-.5)*.07);
+        let x = data[i]+(wind-cycle)*326+offset[k]-from.x;
+        let y = data[i+1]+offset[k+1]-from.y;
+        // Sweep the entire path between frames, even on a very fast flick.
+        const along = Math.max(0,Math.min(distance,x*ux+y*uy));
+        x -= along*ux;
+        y -= along*uy;
+        const d2 = x*x+y*y;
+        if (d2 >= radius*radius) continue;
+        const weight = 1-d2/(radius*radius);
+        // Mix outward motion, drag along the swipe and individual turbulence.
+        const push = gain*weight*weight*(.2+1.18*depth*depth);
+        const angle = seed*2*Math.PI, norm = .83/Math.sqrt(d2+1);
+        const fx = push*((x-y*.27)*norm+.36*ux+.55*Math.cos(angle));
+        const fy = push*((y+x*.27)*norm+.36*uy+.55*Math.sin(angle));
+        offset[k] += fx*.18;
+        offset[k+1] += fy*.18;
+        impulse[k] += fx*.82;
+        impulse[k+1] += fy*.82;
+        hit = true;
+      }
+      return hit;
+    }
+
+    let remaining = 0, last = 0;
+    return elapsed => {
+      const dt = elapsed-last;
+      last = elapsed;
+      if (!remaining && !strokes.length) return;
+      if (remaining && dt >= remaining) {
+        offset.fill(0);
+        impulse.fill(0);
+        remaining = 0;
+      } else if (remaining) {
+        remaining -= dt;
+        const drag = Math.exp(-6*dt), settle = Math.exp(-(remaining<2 ? 2.3 : 1.12)*dt);
+        for (let k=0, i=0; k<offset.length; k+=2, i+=9) {
+          if (!offset[k] && !offset[k+1]) continue;
+          const x = offset[k]*settle + impulse[k]*(settle-drag);
+          const y = offset[k+1]*settle + impulse[k+1]*(settle-drag);
+          const curl = (data[i+3]-.5)*dt*1.6;
+          offset[k] = x-y*curl;
+          offset[k+1] = y+x*curl;
+          impulse[k] *= drag;
+          impulse[k+1] *= drag;
+        }
+      }
+      for (const stroke of strokes) {
+        if (scatter(stroke,elapsed)) remaining = 6;
+      }
+      strokes.length = 0;
+      gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      gl.bufferSubData(gl.ARRAY_BUFFER,0,offset);
+    };
+  }
 
   function build(texture) {
     const canvas = document.createElement('canvas');
@@ -152,6 +237,7 @@
     bind('origin',4,0);
     bind('tint',4,16);
     bind('speed',1,32);
+    const breeze = createBreeze(gl,program,data);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
@@ -161,11 +247,11 @@
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     const seconds = gl.getUniformLocation(program,'seconds');
-    const pointer = gl.getUniformLocation(program,'pointer');
     const count = data.length/9;
     canvas.dataset.particles = count;
     canvas.addEventListener('webglcontextlost',() => {
       cancelAnimationFrame(frame);
+      previous = 0;
       texture.remove();
       canvas.remove();
       disabled = true;
@@ -174,26 +260,43 @@
     return elapsed => {
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(seconds,elapsed);
-      gl.uniform3f(pointer,mouse.x,mouse.y,mouse.strength);
+      breeze(elapsed);
       gl.drawArrays(gl.POINTS,0,count);
     };
   }
 
   const hero = scene.parentElement;
-  const mouse = {x:0,y:0,strength:0,target:0};
+  const strokes = [];
+  let cursor = null;
+  function release() { cursor = null; }
   function hover(event) {
+    if (!previous || !event.isPrimary || event.target.closest('button,a')) return release();
     const box = original.getBoundingClientRect();
     const scale = Math.max(box.width/1860,box.height/846);
     const cover = getComputedStyle(original).objectFit==='cover';
     const w = cover ? 1860*scale : box.width;
     const h = cover ? 846*scale : box.height;
-    mouse.x = (event.clientX-box.left-(box.width-w)*.98)*1860/w;
-    mouse.y = (event.clientY-box.top-(box.height-h)*.5)*846/h;
-    mouse.target = 1;
+    const to = {
+      x: (event.clientX-box.left-(box.width-w)*.98)*1860/w,
+      y: (event.clientY-box.top-(box.height-h)*.5)*846/h,
+      id: event.pointerId, time: event.timeStamp
+    };
+    const burst = !cursor || cursor.id !== to.id || event.type === 'pointerdown';
+    const tail = strokes[strokes.length-1];
+    // Coalesce high-frequency pointer events without losing the end of a swipe.
+    if (!burst && tail && !tail.burst && tail.to === cursor) {
+      tail.to = to;
+    } else {
+      strokes.push({from:burst ? to : cursor, to, burst, radius:event.pointerType==='touch' ? 140 : 112});
+    }
+    cursor = to;
   }
   hero.addEventListener('pointermove',hover,{passive:true});
   hero.addEventListener('pointerdown',hover,{passive:true});
-  ['pointerleave','pointercancel','pointerup'].forEach(name => hero.addEventListener(name,() => mouse.target=0));
+  ['pointerleave','pointercancel','pointerup'].forEach(name => hero.addEventListener(name,release));
+  window.addEventListener('blur',release);
+  window.addEventListener('resize',release);
+  window.addEventListener('scroll',release,{passive:true});
 
   const pause = document.querySelector('#motion');
   let paint, frame, visible = true, disabled = false, time = 0, previous = 0;
@@ -201,9 +304,8 @@
   clear.alt = '';
   clear.className = 'clear';
   function loop(now) {
-    if (!previous || now-previous >= 1000/32) {
+    if (!previous || now-previous >= 1000/(strokes.length ? 64 : 32)) {
       time += previous ? Math.min(100,now-previous)/1000 : 0;
-      mouse.strength += (mouse.target-mouse.strength)*.16;
       previous = now;
       paint(time);
     }
@@ -211,6 +313,8 @@
   }
   function sync() {
     cancelAnimationFrame(frame);
+    release();
+    strokes.length = 0;
     previous = 0;
     if (disabled || reduced.matches || hero.classList.contains('paused') || document.hidden || !visible || !original.naturalWidth) return;
     if (!clear.src) clear.src = 'assets/img/clear-sky.webp';

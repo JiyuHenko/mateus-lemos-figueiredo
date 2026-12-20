@@ -7,7 +7,7 @@ Portfólio sobre desenvolvimento de jogos, mídia em Three.js, engenharia de sof
 ## Como explorar
 
 - O site abre em inglês e lembra a escolha do visitante. O currículo, os estudos de caso e as demonstrações acompanham o idioma selecionado.
-- Passe o cursor ou toque nas nuvens. O controle de pausa congela a animação. A preferência de movimento reduzido mantém a ilustração estática.
+- Passe o cursor ou deslize o dedo sobre as nuvens para espalhar as partículas. Elas acompanham o vento e voltam aos poucos. O controle de pausa congela a animação. A preferência de movimento reduzido mantém a ilustração estática.
 - O botão **Minigame** e o gato no telhado abrem uma partida de 30 segundos. No computador, mova o cursor para guiar o gatinho. No celular, arraste o gatinho com o dedo. O recorde fica no dispositivo.
 - O som é opcional. Uma sequência original de notas é sintetizada pela Web Audio API.
 - Os filtros mostram projetos por área. Cada ficha apresenta meu trabalho e os links públicos disponíveis. O filme do Método Pudim é carregado do site do projeto somente quando alguém pede para assistir.
