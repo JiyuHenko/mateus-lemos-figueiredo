@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mateus Lemos Figueiredo · Software, jogos e experiências 3D</title>
+  <title>Mateus Lemos Figueiredo · Software, games and 3D experiences</title>
   <meta name="theme-color" content="#09091a">
-  <meta name="description" content="Portfólio de Mateus Lemos Figueiredo, Jiyu Henko. Fundador da Custom Mind, engenheiro de software e desenvolvedor de jogos. Explore projetos em Three.js, IA e automação.">
+  <meta name="description" content="Mateus Lemos Figueiredo (Jiyu Henko), full-stack engineer and founder of Custom Mind. Browse live projects in web development, applied AI, game development and Three.js.">
   <meta name="author" content="Mateus Lemos Figueiredo">
   <link rel="canonical" href="https://jiyuhenko.github.io/mateus-lemos-figueiredo/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mateus Lemos · Software, jogos e experiências 3D">
-  <meta property="og:description" content="Conheça o trabalho de Jiyu Henko em jogos de navegador, cenários 3D, produtos digitais e IA.">
+  <meta property="og:title" content="Mateus Lemos · Software, games and 3D experiences">
+  <meta property="og:description" content="Full-stack engineering, applied AI and browser games. Play, explore the projects and download my résumé.">
   <meta property="og:url" content="https://jiyuhenko.github.io/mateus-lemos-figueiredo/">
   <meta property="og:image" content="https://jiyuhenko.github.io/mateus-lemos-figueiredo/assets/img/social.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,10 +21,14 @@
   <script defer src="assets/js/lab.js"></script>
   <script defer src="assets/js/cat.js"></script>
   <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/sky.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mateus Lemos Figueiredo","alternateName":"Jiyu Henko","jobTitle":"Software Engineer","url":"https://jiyuhenko.github.io/mateus-lemos-figueiredo/","sameAs":["https://github.com/JiyuHenko","https://www.linkedin.com/in/jiyu-henko-539253332/"]}</script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M3 16v4h18v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+  <symbol id="resume-motion" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
   <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></symbol>
@@ -38,26 +42,28 @@
   <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
   <symbol id="star" viewBox="0 0 15 15"><path fill="currentColor" stroke="none" d="M6 0h3v4h2v2h4v3h-4v2H9v4H6v-4H4V9H0V6h4V4h2z"/></symbol>
 </svg>
-<a class="skip" href="#main"><span data-en="Skip to content">Pular para o conteúdo</span></a>
+<a class="skip" href="#main"><span data-pt="Pular para o conteúdo" data-es="Saltar al contenido">Skip to content</span></a>
 <header class="bar">
   <div class="wrap bar-inner">
     <a class="brand" href="#top"><img width="36" height="32" src="assets/favicon.svg" alt="">JiyuHenko</a>
     <nav id="nav" aria-label="Menu">
-      <a href="#top" aria-current="location"><span data-en="Home">Início</span></a>
-      <a href="#work"><span data-en="Projects">Projetos</span></a>
-      <a href="#experience"><span data-en="Experience">Experiência</span></a>
-      <a href="#about"><span data-en="About">Sobre</span></a>
-      <a class="mobile-contact" href="#contact"><span data-en="Contact">Contato</span></a>
+      <a href="#top" aria-current="location"><span data-pt="Início" data-es="Inicio">Home</span></a>
+      <a href="#work"><span data-pt="Projetos" data-es="Proyectos">Projects</span></a>
+      <a href="#experience"><span data-pt="Experiência" data-es="Experiencia">Experience</span></a>
+      <a href="#skills"><span data-pt="Habilidades" data-es="Habilidades">Skills</span></a>
+      <a href="#about"><span data-pt="Sobre" data-es="Sobre mí">About</span></a>
+      <a class="mobile-contact" href="#contact"><span data-pt="Contato" data-es="Contacto">Contact</span></a>
     </nav>
     <div class="tools">
       <div class="lang">
-        <button aria-label="PT · Idioma" id="lang-toggle" aria-expanded="false" aria-controls="languages"><svg class="i globe" aria-hidden="true"><use href="#globe"/></svg> <span id="locale">PT</span> <svg class="i chevron" aria-hidden="true"><use href="#chevron"/></svg></button>
+        <button aria-label="EN · Language" id="lang-toggle" aria-expanded="false" aria-controls="languages"><svg class="i globe" aria-hidden="true"><use href="#globe"/></svg> <span id="locale">EN</span> <svg class="i chevron" aria-hidden="true"><use href="#chevron"/></svg></button>
         <div id="languages" hidden>
-          <button lang="pt-BR" data-lang="pt" aria-pressed="true">Português</button>
-          <button lang="en" data-lang="en" aria-pressed="false">English</button>
+          <button lang="en" data-lang="en" aria-pressed="true">English</button>
+          <button lang="pt-BR" data-lang="pt" aria-pressed="false">Português</button>
+          <button lang="es" data-lang="es" aria-pressed="false">Español</button>
         </div>
       </div>
-      <a href="#contact" class="outline"><span data-en="Contact">Contato</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#contact" class="outline"><span data-pt="Contato" data-es="Contacto">Contact</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
       <button aria-label="Menu" id="menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
     </div>
   </div>
@@ -67,12 +73,13 @@
     <div class="landscape" aria-hidden="true"><img src="assets/img/skyline.webp" width="1860" height="846" fetchpriority="high" alt=""></div>
     <div class="sparkles" aria-hidden="true"></div>
     <div class="wrap intro">
-      <p class="hello"><span aria-hidden="true">&gt;</span> <span data-en="Hi, I’m">Olá, eu sou</span><b aria-hidden="true">_</b></p>
+      <p class="hello"><span aria-hidden="true">&gt;</span> <span data-pt="Olá, eu sou" data-es="Hola, soy">Hi, I’m</span><b aria-hidden="true">_</b></p>
       <h1 id="name">Mateus Lemos<span>.</span></h1>
-      <p class="role"><span data-en="Software Engineer & Game Developer">Engenheiro de Software & Game Dev</span></p>
-      <p class="summary"><span data-en="I founded Custom Mind and build games for Revelo. I also create 3D worlds with Three.js and build AI products.">Fundei a Custom Mind e crio jogos para a Revelo. Também desenvolvo cenários em Three.js e produtos com IA.</span></p>
+      <p class="role"><span data-pt="Engenheiro de Software & Game Dev" data-es="Ingeniero de software y desarrollador de juegos">Full-Stack Engineer & Game Developer</span></p>
+      <p class="summary"><span data-pt="Crio jogos para a Revelo e lidero a Custom Mind, onde desenvolvo aplicações web, ferramentas de IA e experiências em 3D." data-es="Desarrollo juegos para Revelo y dirijo Custom Mind, donde creo aplicaciones web, herramientas de IA y experiencias 3D.">I build browser games for Revelo and lead Custom Mind, where I develop web apps, AI tools and 3D experiences.</span></p>
       <div class="actions">
-        <a class="primary" href="#work"><span data-en="View projects">Ver projetos</span> <svg class="i down" aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="primary" href="#work"><span data-pt="Ver projetos" data-es="Ver proyectos">View projects</span> <svg class="i down" aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="resume intro-resume" href="assets/mateus-lemos-en.pdf" download><svg class="i download" aria-hidden="true"><use href="#download"/></svg><span data-pt="Currículo" data-es="Currículum">Résumé</span></a>
         <div class="socials">
           <a href="https://github.com/JiyuHenko" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="#github"/></svg></a>
           <a href="https://www.linkedin.com/in/jiyu-henko-539253332/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="i linkedin" aria-hidden="true"><use href="#linkedin"/></svg></a>
@@ -80,134 +87,188 @@
         </div>
       </div>
     </div>
-    <button class="cat" tabindex="-1" data-game aria-label="Jogar / Play"><span aria-hidden="true">♥</span></button>
+    <button class="cat" tabindex="-1" data-game aria-label="Play"><span aria-hidden="true">♥</span></button>
     <div class="wrap hero-bottom">
-      <a href="#work" class="explore"><svg class="i mouse" aria-hidden="true"><use href="#mouse"/></svg> <span data-en="Scroll to explore">Role para explorar</span></a>
+      <a href="#work" class="explore"><svg class="i mouse" aria-hidden="true"><use href="#mouse"/></svg> <span data-pt="Role para explorar" data-es="Desplázate para explorar">Scroll to explore</span></a>
       <div class="play-tools">
-        <button data-game class="play"><svg class="i pad" aria-hidden="true"><use href="#pad"/></svg> <span data-en="Mini game">Minigame</span></button>
-        <button id="sound" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span id="sound-label">Som off</span></button>
+        <button data-game class="play"><svg class="i pad" aria-hidden="true"><use href="#pad"/></svg> <span data-pt="Minigame" data-es="Minijuego">Mini game</span></button>
+        <button id="motion" aria-pressed="false"><svg class="i pause" aria-hidden="true"><use href="#pause"/></svg><svg class="i resume-motion" aria-hidden="true"><use href="#resume-motion"/></svg><span class="sr"><span data-pt="Pausar animação" data-es="Pausar animación">Pause animation</span></span></button>
+        <button id="sound" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span id="sound-label">Sound off</span></button>
       </div>
     </div>
   </section>
 
   <section id="work" class="wrap block" aria-labelledby="work-title">
     <div class="section-head">
-      <h2 id="work-title"><svg class="i star" aria-hidden="true"><use href="#star"/></svg><span data-en="Selected work">Projetos em destaque</span></h2>
+      <h2 id="work-title"><svg class="i star" aria-hidden="true"><use href="#star"/></svg><span data-pt="Projetos em destaque" data-es="Proyectos destacados">Selected work</span></h2>
       <div class="filters" role="group" aria-labelledby="work-title">
-        <button data-filter="all" aria-pressed="true"><span data-en="All">Todos</span></button>
-        <button data-filter="games" aria-pressed="false"><span data-en="Games">Jogos</span></button>
-        <button data-filter="art" aria-pressed="false"><span data-en="3D & Media">3D & Mídia</span></button>
-        <button data-filter="apps" aria-pressed="false"><span data-en="Software & AI">Software & IA</span></button>
+        <button data-filter="all" aria-pressed="true"><span data-pt="Todos" data-es="Todos">All</span></button>
+        <button data-filter="games" aria-pressed="false"><span data-pt="Jogos" data-es="Juegos">Games</span></button>
+        <button data-filter="art" aria-pressed="false"><span data-pt="3D & Mídia" data-es="3D y medios">3D & Media</span></button>
+        <button data-filter="apps" aria-pressed="false"><span data-pt="Software & IA" data-es="Software e IA">Software & AI</span></button>
       </div>
     </div>
     <div class="gallery">
       <article class="project" data-types="games apps" id="games-retro">
         <div class="cover"><img src="assets/img/games-retro.webp" alt="" width="848" height="477" loading="lazy"></div>
-        <div class="project-type"><span data-en="Gaming platform">Plataforma de jogos</span></div>
+        <div class="project-type"><span data-pt="Plataforma de jogos" data-es="Plataforma de juegos">Gaming platform</span></div>
         <h3><button data-project="games-retro">Games Retrô<svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button></h3>
-        <p><span data-en="A browser arcade with over 270 games, including our own Faísca Arcade.">Um fliperama no navegador com mais de 270 jogos e um título original, Faísca Arcade.</span></p>
+        <p><span data-pt="Um fliperama no navegador com mais de 270 jogos e um título original, Faísca Arcade." data-es="Una sala de juegos en el navegador con más de 270 títulos, entre ellos nuestro propio Faísca Arcade.">A browser arcade with over 270 games, including our own Faísca Arcade.</span></p>
         <div class="detail">
-          <p><span data-en="At Custom Mind I built a catalog for people who might only remember an acronym or a series. Each entry shows the controls and whether two people can share a keyboard.">Na Custom Mind, criei o catálogo para quem lembra de um jogo só pela sigla ou pela franquia. Cada ficha mostra os controles e explica se dá para dividir o teclado com alguém.</span></p><p><span data-en="I also developed Faísca Arcade, with seven modes across four worlds, rival bots, local co-op and head-to-head matches.">Também desenvolvi o Faísca Arcade. São sete modos em quatro mundos, com robôs rivais, partidas cooperativas e duelos locais.</span></p><div class="stack">JavaScript · Canvas 2D · HTML5</div>
-          <div class="project-links"><a href="https://gamesretro.app.br/jogar/faisca/" target="_blank" rel="noreferrer"><span data-en="Play Faísca">Jogar Faísca</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://gamesretro.app.br/" target="_blank" rel="noreferrer"><span data-en="Browse games">Ver catálogo</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <p><span data-pt="Na Custom Mind, criei o catálogo para quem lembra de um jogo só pela sigla ou pela franquia. Cada ficha mostra os controles e explica se dá para dividir o teclado com alguém." data-es="En Custom Mind, diseñé un catálogo para quienes solo recuerdan las siglas de un juego o el nombre de la saga. Cada ficha explica los controles e indica si se puede compartir el teclado.">At Custom Mind I built a catalog for people who might only remember an acronym or a series. Each entry shows the controls and whether two people can share a keyboard.</span></p><p><span data-pt="Também desenvolvi o Faísca Arcade. São sete modos em quatro mundos, com robôs rivais, partidas cooperativas e duelos locais." data-es="También desarrollé Faísca Arcade, con siete modos de juego en cuatro mundos, robots rivales, partidas cooperativas y duelos locales.">I also developed Faísca Arcade, with seven modes across four worlds, rival bots, local co-op and head-to-head matches.</span></p><div class="stack">JavaScript · Canvas 2D · HTML5</div>
+          <div class="project-links"><a href="https://gamesretro.app.br/jogar/faisca/" target="_blank" rel="noreferrer"><span data-pt="Jogar Faísca" data-es="Jugar a Faísca">Play Faísca</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://gamesretro.app.br/" target="_blank" rel="noreferrer"><span data-pt="Ver catálogo" data-es="Ver catálogo">Browse games</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </div>
       </article>
       <article class="project" data-types="apps" id="custom-mind">
         <div class="cover"><img src="assets/img/custom-mind.webp" alt="" width="848" height="477" loading="lazy"></div>
-        <div class="project-type"><span data-en="Software & AI">Software & IA</span></div>
+        <div class="project-type"><span data-pt="Software & IA" data-es="Software e IA">Software & AI</span></div>
         <h3><button data-project="custom-mind">Custom Mind<svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button></h3>
-        <p><span data-en="My software studio, from the first client conversation to the finished product.">Meu estúdio de software, da primeira conversa com um cliente à entrega do produto.</span></p>
+        <p><span data-pt="Fundei o estúdio e trabalhei em cerca de 30 projetos para clientes, da arquitetura ao lançamento." data-es="Fundé el estudio y trabajé en unos 30 proyectos para clientes, desde la arquitectura hasta el lanzamiento.">I founded the studio and worked on around 30 client projects, from software architecture to launch.</span></p>
         <div class="detail">
-          <p><span data-en="I founded Custom Mind in 2024. Across roughly 30 client engagements, I have worked on architecture, prototypes and implementation for websites, integrations and custom software.">Fundei a Custom Mind em 2024. Em cerca de 30 trabalhos para clientes, cuidei da arquitetura, dos protótipos e da implementação de sites, integrações e sistemas sob medida.</span></p><p><span data-en="One example is Jade. On WhatsApp, it keeps the conversation in context so a team member can take over without asking the customer to start again.">Um exemplo é a Jade. No atendimento por WhatsApp, ela mantém o contexto da conversa para que uma pessoa da equipe possa assumir sem pedir ao cliente que repita tudo.</span></p><div class="stack">TypeScript · React · Node.js · SQL</div>
-          <div class="project-links"><a href="https://www.custommind.com.br/" target="_blank" rel="noreferrer"><span data-en="Visit the studio">Conhecer o estúdio</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.custommind.com.br/portfolio/" target="_blank" rel="noreferrer"><span data-en="See client work">Ver trabalhos</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <p><span data-pt="Fundei a Custom Mind em 2024. Em cerca de 30 trabalhos para clientes, cuidei da arquitetura, dos protótipos e da implementação de sites, integrações e sistemas sob medida." data-es="Fundé Custom Mind en 2024. En unos 30 proyectos para clientes, trabajé en la arquitectura, los prototipos y el desarrollo de sitios web, integraciones y sistemas a medida.">I founded Custom Mind in 2024. Across roughly 30 client engagements, I have worked on architecture, prototypes and implementation for websites, integrations and custom software.</span></p><p><span data-pt="Um exemplo é a Jade. No atendimento por WhatsApp, ela mantém o contexto da conversa para que uma pessoa da equipe possa assumir sem pedir ao cliente que repita tudo." data-es="Un ejemplo es Jade, que conserva el contexto de las conversaciones de WhatsApp. Así, cuando alguien del equipo retoma la conversación, el cliente no tiene que repetir la historia.">One example is Jade. On WhatsApp, it keeps the conversation in context so a team member can take over without asking the customer to start again.</span></p><div class="stack">TypeScript · React · Node.js · SQL</div>
+          <div class="project-links"><a href="https://www.custommind.com.br/" target="_blank" rel="noreferrer"><span data-pt="Conhecer o estúdio" data-es="Conocer el estudio">Visit the studio</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.custommind.com.br/portfolio/" target="_blank" rel="noreferrer"><span data-pt="Ver trabalhos" data-es="Ver trabajos">See client work</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </div>
       </article>
       <article class="project" data-types="art games" id="compostela">
         <div class="cover"><img src="assets/img/compostela.webp" alt="" width="848" height="477" loading="lazy"></div>
-        <div class="project-type"><span data-en="3D adventure">Aventura 3D</span></div>
+        <div class="project-type"><span data-pt="Aventura 3D" data-es="Aventura 3D">3D adventure</span></div>
         <h3><button data-project="compostela">Expedição Compostela<svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button></h3>
-        <p><span data-en="A six-mission journey through Galicia, with a village and cathedral to explore.">Uma viagem pela Galícia em seis missões, com um povoado e uma catedral para explorar.</span></p>
+        <p><span data-pt="Uma viagem pela Galícia em seis missões, com um povoado e uma catedral para explorar." data-es="Un viaje por Galicia en seis misiones, con un pueblo y una catedral por explorar.">A six-mission journey through Galicia, with a village and cathedral to explore.</span></p>
         <div class="detail">
-          <p><span data-en="I turned a course by Gabriela Araújo de Ávila into an exploration game. I modeled the spaces and built the scenes in Three.js. Players talk to villagers and look for clues along the way.">Transformei o curso de Gabriela Araújo de Ávila em um jogo de exploração. Modelei os espaços e montei os cenários em Three.js. O jogador conversa com moradores e procura pistas pelo caminho.</span></p><p><span data-en="Footsteps change with the ground underfoot. Players can explore using touch or a keyboard, or follow the journey on a 2D map.">O som dos passos muda conforme o piso. Dá para jogar com teclado ou toque, ou seguir a viagem por um mapa em 2D.</span></p><div class="stack">Three.js · Blender · WebGL</div>
-          <div class="project-links"><a href="https://jiyuhenko.github.io/irmaSabrina/" target="_blank" rel="noreferrer"><span data-en="Explore the game">Explorar o jogo</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/JiyuHenko/irmaSabrina" target="_blank" rel="noreferrer"><span data-en="View code">Ver código</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <p><span data-pt="Transformei o curso de Gabriela Araújo de Ávila em um jogo de exploração. Modelei os espaços e montei os cenários em Three.js. O jogador conversa com moradores e procura pistas pelo caminho." data-es="Convertí un curso de Gabriela Araújo de Ávila en un juego de exploración. Modelé los espacios y monté los escenarios en Three.js. El jugador habla con los vecinos y busca pistas por el camino.">I turned a course by Gabriela Araújo de Ávila into an exploration game. I modeled the spaces and built the scenes in Three.js. Players talk to villagers and look for clues along the way.</span></p><p><span data-pt="O som dos passos muda conforme o piso. Dá para jogar com teclado ou toque, ou seguir a viagem por um mapa em 2D." data-es="El sonido de los pasos cambia según el suelo. Se puede jugar con teclado o controles táctiles, o seguir el recorrido en un mapa 2D.">Footsteps change with the ground underfoot. Players can explore using touch or a keyboard, or follow the journey on a 2D map.</span></p><div class="stack">Three.js · Blender · WebGL</div>
+          <div class="project-links"><a href="https://jiyuhenko.github.io/irmaSabrina/" target="_blank" rel="noreferrer"><span data-pt="Explorar o jogo" data-es="Explorar el juego">Explore the game</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/JiyuHenko/irmaSabrina" target="_blank" rel="noreferrer"><span data-pt="Ver código" data-es="Ver código">View code</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </div>
       </article>
       <article class="project" data-types="games" id="vault">
         <div class="cover"><img src="assets/img/vault.webp" alt="" width="848" height="477" loading="lazy"></div>
-        <div class="project-type"><span data-en="Game in development">Jogo em desenvolvimento</span></div>
+        <div class="project-type"><span data-pt="Jogo em desenvolvimento" data-es="Juego en desarrollo">Game in development</span></div>
         <h3><button data-project="vault">Vault PvP<svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button></h3>
-        <p><span data-en="A first-person mining world with an economy driven by its own bots.">Um mundo de mineração em primeira pessoa com uma economia que os próprios bots movimentam.</span></p>
+        <p><span data-pt="Um mundo de mineração em primeira pessoa com uma economia que os próprios bots movimentam." data-es="Un mundo de minería en primera persona con una economía impulsada por los propios bots.">A first-person mining world with an economy driven by its own bots.</span></p>
         <div class="detail">
-          <p><span data-en="For Vault PvP I worked on simulating a community of a thousand bots per world. Each miner has a history that covers everything from ore sales to wear on their pickaxe.">No Vault PvP, trabalhei na simulação de uma comunidade de mil bots por mundo. Cada minerador tem um histórico próprio, do minério que vendeu ao desgaste da picareta.</span></p><p><span data-en="I also contributed to 3D character and equipment rendering, combat and touch controls. This image is concept art for the portfolio.">Também contribuí com a renderização 3D dos personagens e equipamentos, o combate e os controles por toque. A imagem é uma arte conceitual para o portfólio.</span></p><div class="stack">WebGL · Node.js · IndexedDB</div>
+          <p><span data-pt="No Vault PvP, trabalhei na simulação de uma comunidade de mil bots por mundo. Cada minerador tem um histórico próprio, do minério que vendeu ao desgaste da picareta." data-es="En Vault PvP trabajé en la simulación de una comunidad de mil bots por mundo. Cada minero conserva su historial, desde las ventas de mineral hasta el desgaste del pico.">For Vault PvP I worked on simulating a community of a thousand bots per world. Each miner has a history that covers everything from ore sales to wear on their pickaxe.</span></p><p><span data-pt="Também contribuí com a renderização 3D dos personagens e equipamentos, o combate e os controles por toque. A imagem é uma arte conceitual para o portfólio." data-es="También contribuí al renderizado 3D de los personajes y el equipo, al combate y a los controles táctiles. La imagen es una ilustración conceptual para el portafolio.">I also contributed to 3D character and equipment rendering, combat and touch controls. This image is concept art for the portfolio.</span></p><div class="stack">WebGL · Node.js · IndexedDB</div>
         </div>
       </article>
       <article class="project" data-types="art" id="pudim">
         <div class="cover"><img src="assets/img/pudim.webp" alt="" width="848" height="477" loading="lazy"></div>
-        <div class="project-type"><span data-en="3D animation">Animação 3D</span></div>
+        <div class="project-type"><span data-pt="Animação 3D" data-es="Animación 3D">3D animation</span></div>
         <h3><button data-project="pudim">Método Pudim<svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button></h3>
-        <p><span data-en="An 18-second short film and a workshop that explores how the animation came together.">Um curta de 18 segundos e uma oficina para descobrir como a animação foi feita.</span></p>
+        <p><span data-pt="Um curta de 18 segundos e uma oficina para descobrir como a animação foi feita." data-es="Un corto de 18 segundos y un taller para descubrir cómo se hizo la animación.">An 18-second short film and a workshop that explores how the animation came together.</span></p>
         <div class="detail">
-          <p><span data-en="I built the sets and animated King Pudim in Three.js. The challenge was to convey the character’s intentions through camera movement, expression and the timing of each cut.">Criei os cenários e animei o rei Pudim em Three.js. O desafio era deixar claras as intenções do personagem com o movimento da câmera, a expressão e o ritmo de cada corte.</span></p><p><span data-en="In the workshop, visitors can replay individual scenes and write their own version of the script.">Na oficina, dá para rever o filme cena por cena e escrever uma versão própria do roteiro.</span></p><div class="stack">Three.js · WebGL</div>
-          <div class="project-links"><a data-film href="https://metodopudim.com.br/assets/pudim.mp4" target="_blank" rel="noreferrer"><span data-en="Watch the short">Assistir ao curta</span> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></svg></a><a href="https://metodopudim.com.br/" target="_blank" rel="noreferrer"><span data-en="Open workshop">Abrir oficina</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <p><span data-pt="Criei os cenários e animei o rei Pudim em Three.js. O desafio era deixar claras as intenções do personagem com o movimento da câmera, a expressão e o ritmo de cada corte." data-es="Creé los escenarios y animé al rey Pudim en Three.js. El reto era transmitir las intenciones del personaje mediante los movimientos de cámara, la expresión y el ritmo de cada corte.">I built the sets and animated King Pudim in Three.js. The challenge was to convey the character’s intentions through camera movement, expression and the timing of each cut.</span></p><p><span data-pt="Na oficina, dá para rever o filme cena por cena e escrever uma versão própria do roteiro." data-es="En el taller puedes volver a ver cada escena y escribir tu propia versión del guion.">In the workshop, visitors can replay individual scenes and write their own version of the script.</span></p><div class="stack">Three.js · WebGL</div>
+          <div class="project-links"><a data-film href="https://metodopudim.com.br/assets/pudim.mp4" target="_blank" rel="noreferrer"><span data-pt="Assistir ao curta" data-es="Ver el corto">Watch the short</span> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></svg></a><a href="https://metodopudim.com.br/" target="_blank" rel="noreferrer"><span data-pt="Abrir oficina" data-es="Abrir el taller">Open workshop</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </div>
       </article>
       <article class="project" data-types="apps" id="violet">
         <div class="cover"><img src="assets/img/violet.svg" alt="" width="848" height="477" loading="lazy"></div>
-        <div class="project-type"><span data-en="AI & automation">IA & automação</span></div>
+        <div class="project-type"><span data-pt="IA & automação" data-es="IA y automatización">AI & automation</span></div>
         <h3><button data-project="violet">Violet<svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button></h3>
-        <p><span data-en="An assistant that could browse the web, remember context and request approval back in 2024.">Uma assistente que já em 2024 navegava na web, guardava contexto e pedia autorização para agir.</span></p>
+        <p><span data-pt="Uma assistente que já em 2024 navegava na web, guardava contexto e pedia autorização para agir." data-es="Una asistente que ya en 2024 navegaba por la web, recordaba el contexto y pedía permiso para actuar.">An assistant that could browse the web, remember context and request approval back in 2024.</span></p>
         <div class="detail">
-          <p><span data-en="I wanted to see if a model could follow the outcome of an action. I connected Violet to a browser using Selenium and fed the results of each tool back to the model.">Queria saber se um modelo conseguia acompanhar o resultado de uma ação. Conectei a Violet ao navegador com Selenium e devolvi a ela o que cada ferramenta encontrou.</span></p><p><span data-en="For local commands I added a human approval step. The simulation shows what changes when you allow or deny a request.">Para comandos locais, incluí uma etapa de aprovação humana. A simulação mostra o que muda quando você aceita ou recusa um pedido.</span></p><div class="stack">Python · Selenium · SQLite</div>
-          <div class="project-links"><button data-demo="violet"><span data-en="Simulate request">Simular pedido</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button><a data-case="violet" href="cases/violet.pt.html"><span data-en="Case study">Estudo de caso</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <p><span data-pt="Queria saber se um modelo conseguia acompanhar o resultado de uma ação. Conectei a Violet ao navegador com Selenium e devolvi a ela o que cada ferramenta encontrou." data-es="Quería saber si un modelo podía interpretar el resultado de una acción. Conecté a Violet con el navegador mediante Selenium y le devolví los resultados de cada herramienta.">I wanted to see if a model could follow the outcome of an action. I connected Violet to a browser using Selenium and fed the results of each tool back to the model.</span></p><p><span data-pt="Para comandos locais, incluí uma etapa de aprovação humana. A simulação mostra o que muda quando você aceita ou recusa um pedido." data-es="Para los comandos locales, añadí un paso de aprobación humana. La simulación muestra qué ocurre al aceptar o rechazar una solicitud.">For local commands I added a human approval step. The simulation shows what changes when you allow or deny a request.</span></p><div class="stack">Python · Selenium · SQLite</div>
+          <div class="project-links"><button data-demo="violet"><span data-pt="Simular pedido" data-es="Simular solicitud">Simulate request</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button><a data-case="violet" href="cases/violet.html"><span data-pt="Estudo de caso" data-es="Caso de estudio">Case study</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </div>
       </article>
     </div>
   </section>
   <section class="wrap block" id="experience" aria-labelledby="experience-title">
-    <h2 id="experience-title"><svg class="i star" aria-hidden="true"><use href="#star"/></svg><span data-en="Experience">Experiência</span></h2>
+    <h2 id="experience-title"><svg class="i star" aria-hidden="true"><use href="#star"/></svg><span data-pt="Experiência" data-es="Experiencia">Experience</span></h2>
     <div class="jobs">
-      <article><h3>Revelo</h3><div><h4><span data-en="Game development">Desenvolvimento de jogos</span></h4><p><span data-en="I build browser games. I review recorded play sessions to tune the way controls respond, visual cues and how the difficulty changes across levels.">Crio jogos para navegador. Reviso partidas gravadas para ajustar a resposta dos controles, as pistas visuais e a curva de dificuldade de cada fase.</span></p></div></article>
-      <article><h3>Custom Mind</h3><div><h4><span data-en="Founder and software engineer">Fundador e engenheiro de software</span></h4><p><span data-en="Since 2024, I’ve worked on projects from the first conversation to launch. I build custom software, automation and AI products for businesses.">Desde 2024, acompanho os projetos da primeira conversa ao lançamento. Desenvolvo software sob medida, automações e produtos com IA para empresas.</span></p></div></article>
-      <article><h3>PRODEMGE</h3><div><h4><span data-en="Software quality">Qualidade de software</span></h4><p><span data-en="I test enterprise applications, trace failures to their source and automate real browser workflows with Playwright.">Trabalho com testes de sistemas corporativos. Investigo a origem de falhas e automatizo com Playwright os caminhos que as pessoas percorrem no navegador.</span></p></div></article>
+      <article>
+        <div><h3>Revelo</h3><p class="date">2026</p></div>
+        <div><h4><span data-pt="Desenvolvedor de jogos" data-es="Desarrollador de juegos">Game developer</span></h4><p><span data-pt="Desenvolvo jogos para navegador e analiso gravações de partidas. Quando uma pista passa despercebida ou um salto demora a responder, ajusto a indicação visual, os controles e a dificuldade. Depois, jogo a fase de novo." data-es="Desarrollo juegos para navegador y analizo grabaciones de partidas. Si una pista pasa inadvertida o un salto tarda en responder, ajusto las señales visuales, los controles y la dificultad. Después vuelvo a probar el nivel.">I develop browser games and study recorded play sessions. When a player misses a cue or a jump feels late, I adjust the visuals, input timing and level difficulty, then play through the sequence again.</span></p></div>
+      </article>
+      <article>
+        <div><h3>PRODEMGE</h3><p class="date"><span data-pt="Mar 2026 – atual" data-es="Mar 2026 – actualidad">Mar 2026 – present</span></p></div>
+        <div><h4><span data-pt="Qualidade de software e automação" data-es="Calidad de software y automatización">Software quality & automation</span></h4><p><span data-pt="Automatizo testes de ponta a ponta em sistemas corporativos com Playwright e JavaScript. Crio componentes de teste reutilizáveis, reproduzo falhas intermitentes e documento os passos que levam a cada regressão." data-es="Automatizo pruebas de extremo a extremo para aplicaciones empresariales con Playwright y JavaScript. Creo componentes de prueba reutilizables, reproduzco fallos intermitentes y documento los pasos de cada regresión.">I automate end-to-end tests for enterprise applications with Playwright and JavaScript. I build reusable page objects, reproduce intermittent failures and document the steps that trigger each regression.</span></p></div>
+      </article>
+      <article>
+        <div><h3>Custom Mind</h3><p class="date"><span data-pt="Out 2024 – atual" data-es="Oct 2024 – actualidad">Oct 2024 – present</span></p></div>
+        <div><h4><span data-pt="Fundador e engenheiro de software" data-es="Fundador e ingeniero de software">Founder & software engineer</span></h4><p><span data-pt="Defino o escopo com clientes, desenho APIs e coloco aplicações em produção. Para a LB Fit, criei uma inscrição em sete etapas que salva rascunhos e recupera envios interrompidos. Também participei da criação da Jade, assistente de IA que repassa conversas do WhatsApp à equipe com o histórico completo." data-es="Defino el alcance con los clientes, diseño APIs y publico aplicaciones. Para LB Fit creé un formulario en siete pasos que guarda borradores y recupera envíos interrumpidos. También colaboré en Jade, una asistente de IA que transfiere conversaciones de WhatsApp al equipo sin perder el contexto.">I define scope with clients, design APIs and ship applications. I built a seven-step intake form for LB Fit that saves drafts and recovers interrupted submissions. I also co-developed Jade, an AI assistant that hands WhatsApp conversations over to a human with the context intact.</span></p><div class="read"><a href="https://larabiagioni.com.br/influenciadoras/" target="_blank" rel="noreferrer">LB Fit <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.custommind.com.br/products/jade" target="_blank" rel="noreferrer">Jade <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+      </article>
+      <article>
+        <div><h3><span data-pt="Autônomo" data-es="Independiente">Independent</span></h3><p class="date">2018 – 2024</p></div>
+        <div><h4><span data-pt="Desenvolvimento e consultoria" data-es="Desarrollo y consultoría">Software development & consulting</span></h4><p><span data-pt="Diagnostiquei falhas em Windows, recuperei sistemas e escrevi ferramentas para automatizar tarefas recorrentes dos clientes." data-es="Diagnostiqué fallos en Windows, recuperé sistemas y creé herramientas para automatizar tareas repetitivas de los clientes.">I diagnosed Windows issues, recovered systems and wrote small tools to automate recurring tasks for clients.</span></p></div>
+      </article>
+    </div>
+  </section>
+  <section class="wrap block" id="skills" aria-labelledby="skills-title">
+    <div class="section-head">
+      <h2 id="skills-title"><svg class="i star" aria-hidden="true"><use href="#star"/></svg><span data-pt="Habilidades" data-es="Habilidades">Skills</span></h2>
+      <a class="resume " href="assets/mateus-lemos-en.pdf" download><svg class="i download" aria-hidden="true"><use href="#download"/></svg><span data-pt="Currículo" data-es="Currículum">Résumé</span></a>
+    </div>
+    <div class="skills-list">
+      <article>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M2 8h20m-14 13h8m-4-3v3"/></svg>
+        <div><h3><span data-pt="Web e mobile" data-es="Web y móvil">Web & mobile</span></h3><p>TypeScript · JavaScript · React · Next.js · React Native · HTML · CSS</p></div>
+      </article>
+      <article>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+        <div><h3><span data-pt="Backend e APIs" data-es="Backend y APIs">Backend & APIs</span></h3><p>Node.js · NestJS · Python · FastAPI · Java · Spring Boot · .NET · REST · <span data-pt="Microsserviços" data-es="Microservicios">Microservices</span></p></div>
+      </article>
+      <article>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+        <div><h3><span data-pt="Dados e mensageria" data-es="Datos y mensajería">Data & messaging</span></h3><p>SQL · PostgreSQL · SQLite · Supabase · Redis · Kafka · RabbitMQ</p></div>
+      </article>
+      <article>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="10" cy="19" r="3"/><path d="m9 6 6 1M7 9l2 7m7-5-4 5"/></svg>
+        <div><h3><span data-pt="IA e automação" data-es="IA y automatización">AI & automation</span></h3><p><span data-pt="Integração de LLMs · RAG · Agentes de código · Chamadas de ferramentas · Automação de navegador" data-es="Integración de LLM · RAG · Agentes de programación · Llamadas a herramientas · Automatización del navegador">LLM integration · RAG · Coding agents · Tool calling · Browser automation</span></p></div>
+      </article>
+      <article>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19a4 4 0 0 1-.4-8A7.4 7.4 0 0 1 19 9a5 5 0 0 1 0 10ZM9 13l2 2 4-5"/></svg>
+        <div><h3><span data-pt="Nuvem e entrega" data-es="Nube y despliegue">Cloud & delivery</span></h3><p>AWS · Docker · Kubernetes · GitHub Actions · CI/CD · <span data-pt="Observabilidade · Terraform básico" data-es="Observabilidad · Terraform básico">Observability · Terraform basics</span></p></div>
+      </article>
+      <article>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>
+        <div><h3><span data-pt="Engenharia de testes" data-es="Ingeniería de pruebas">Test engineering</span></h3><p>Playwright · Selenium · pytest · <span data-pt="Testes unitários, de integração e de ponta a ponta · Análise de regressões" data-es="Pruebas unitarias, de integración y de extremo a extremo · Análisis de regresiones">Unit, integration and end-to-end tests · Regression analysis</span></p></div>
+      </article>
+      <article>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5"/></svg>
+        <div><h3><span data-pt="Jogos e 3D" data-es="Juegos y 3D">Games & 3D</span></h3><p>Three.js · WebGL · Canvas 2D · Blender · Web Audio · <span data-pt="Mecânicas de jogo" data-es="Mecánicas de juego">Game mechanics</span></p></div>
+      </article>
+      <article>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v14h-9l-5 4v-4H3ZM7 8h10M7 12h6"/></svg>
+        <div><h3><span data-pt="Produto e colaboração" data-es="Producto y colaboración">Product & collaboration</span></h3><p><span data-pt="Levantamento de requisitos · Prototipação · Arquitetura · Revisão de código · Documentação técnica" data-es="Análisis de requisitos · Prototipado · Arquitectura · Revisión de código · Documentación técnica">Requirements discovery · Prototyping · Architecture · Code review · Technical documentation</span></p></div>
+      </article>
     </div>
   </section>
 
   <section class="wrap block" id="playground" aria-labelledby="lab-title">
-    <h2 id="lab-title"><svg class="i star" aria-hidden="true"><use href="#star"/></svg><span data-en="Lab">Laboratório</span></h2>
-    <p><span data-en="Three simulations with fictional examples. Everything runs in your browser.">Três simulações com exemplos fictícios. Tudo roda no seu navegador.</span></p>
+    <h2 id="lab-title"><svg class="i star" aria-hidden="true"><use href="#star"/></svg><span data-pt="Laboratório" data-es="Laboratorio">Lab</span></h2>
+    <p><span data-pt="Três simulações com exemplos fictícios. Tudo roda no seu navegador." data-es="Tres simulaciones con ejemplos ficticios que se ejecutan en tu navegador.">Three simulations with fictional examples. Everything runs in your browser.</span></p>
     <div class="lab-list">
-      <button data-demo="violet"><b>Violet</b><span data-en="Decide if the assistant may read a folder.">Decida se a assistente pode ler uma pasta.</span><svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
-      <button data-demo="guard"><b>Playwright</b><span data-en="Spot issues in an editable test.">Encontre falhas em um teste editável.</span><svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
-      <button data-demo="sdlc"><b>Agentic SDLC</b><span data-en="Compare code review with release checks.">Compare as verificações de rotina com as de um lançamento.</span><svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button data-demo="violet"><b>Violet</b><span data-pt="Decida se a assistente pode ler uma pasta." data-es="Decide si la asistente puede leer una carpeta.">Decide if the assistant may read a folder.</span><svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button data-demo="guard"><b>Playwright</b><span data-pt="Encontre falhas em um teste editável." data-es="Detecta fallos en una prueba editable.">Spot issues in an editable test.</span><svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button data-demo="sdlc"><b>Agentic SDLC</b><span data-pt="Compare as verificações de rotina com as de um lançamento." data-es="Compara las comprobaciones de rutina con las de un lanzamiento.">Compare code review with release checks.</span><svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
-    <div class="read"><a href="https://github.com/JiyuHenko/agentic-sdlc-reference" target="_blank" rel="noreferrer"><span data-en="Agentic SDLC on GitHub">Agentic SDLC no GitHub</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a> <a data-case="agentic-sdlc" href="cases/agentic-sdlc.pt.html"><span data-en="Read case study">Ler estudo de caso</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="read"><a href="https://github.com/JiyuHenko/agentic-sdlc-reference" target="_blank" rel="noreferrer"><span data-pt="Agentic SDLC no GitHub" data-es="Agentic SDLC en GitHub">Agentic SDLC on GitHub</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a> <a data-case="agentic-sdlc" href="cases/agentic-sdlc.html"><span data-pt="Ler estudo de caso" data-es="Leer el caso de estudio">Read case study</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
   </section>
 
   <section class="wrap block about" id="about" aria-labelledby="about-title">
     <img width="760" height="760" loading="lazy" alt="Mateus Lemos Figueiredo" src="assets/img/mateus.webp">
     <div>
-      <h2 id="about-title"><svg class="i star" aria-hidden="true"><use href="#star"/></svg><span data-en="About me">Sobre mim</span></h2>
-      <p><span data-en="I’m Mateus Lemos Figueiredo. Online, I go by Jiyu Henko. I live in Passos, Brazil. I started programming in C and Java in 2016 and took on my first client work about two years later.">Sou Mateus Lemos Figueiredo. Na internet, uso o nome Jiyu Henko. Moro em Passos, Minas Gerais, e comecei a programar em 2016 com C e Java. Dois anos depois, vieram os primeiros trabalhos para clientes.</span></p>
-      <p><span data-en="I like watching someone use something I built for the first time. In a game, I might notice a player missing a clue. In software, I can see where a simple task got complicated. That’s when I go back to the code.">Gosto de ver o que acontece quando alguém usa algo que eu fiz pela primeira vez. Num jogo, isso pode ser perceber que o jogador não viu uma pista. Num sistema, é descobrir onde uma tarefa simples ficou complicada. É aí que volto para o código.</span></p>
-      <p class="toolbox">TypeScript · Python · React · Node.js · Three.js · SQL · Playwright · Docker · AWS</p>
-      <p class="languages"><svg class="i globe" aria-hidden="true"><use href="#globe"/></svg> <span data-en="Native Portuguese, fluent English and Spanish">Português nativo, inglês e espanhol fluentes</span></p>
+      <h2 id="about-title"><svg class="i star" aria-hidden="true"><use href="#star"/></svg><span data-pt="Sobre mim" data-es="Sobre mí">About me</span></h2>
+      <p><span data-pt="Sou Mateus Lemos Figueiredo. Na internet, uso o nome Jiyu Henko. Moro em Passos, Minas Gerais, e comecei a programar em 2016 com C e Java. Dois anos depois, vieram os primeiros trabalhos para clientes." data-es="Soy Mateus Lemos Figueiredo. En internet uso el nombre Jiyu Henko. Vivo en Passos, Brasil. Empecé a programar en C y Java en 2016. Unos dos años después llegaron mis primeros trabajos para clientes.">I’m Mateus Lemos Figueiredo. Online, I go by Jiyu Henko. I live in Passos, Brazil. I started programming in C and Java in 2016 and took on my first client work about two years later.</span></p>
+      <p><span data-pt="Gosto de ver o que acontece quando alguém usa algo que eu fiz pela primeira vez. Num jogo, isso pode ser perceber que o jogador não viu uma pista. Num sistema, é descobrir onde uma tarefa simples ficou complicada. É aí que volto para o código." data-es="Me gusta ver lo que pasa cuando alguien usa algo que hice por primera vez. En un juego, quizá descubra que nadie vio una pista. En una aplicación, veo dónde se complicó una tarea sencilla. Ahí es cuando vuelvo al código.">I like watching someone use something I built for the first time. In a game, I might notice a player missing a clue. In software, I can see where a simple task got complicated. That’s when I go back to the code.</span></p>
+      <p class="education"><strong>IFSULDEMINAS · Campus Passos</strong><br><span data-pt="Ciência da Computação em andamento · Técnico em Informática, 2018" data-es="Ciencias de la Computación en curso · Técnico en Informática, 2018">Computer Science, in progress · Technical diploma in IT, 2018</span></p>
+      <p class="languages"><svg class="i globe" aria-hidden="true"><use href="#globe"/></svg> <span data-pt="Português nativo, inglês e espanhol fluentes" data-es="Portugués nativo, inglés y español fluidos">Native Portuguese, fluent English and Spanish</span></p>
     </div>
   </section>
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <h2 id="contact-title"><span data-en="Let’s talk.">Vamos conversar?</span></h2>
+      <h2 id="contact-title"><span data-pt="Vamos conversar?" data-es="¿Hablamos?">Let’s talk.</span></h2>
       <div class="email">
         <a href="mailto:mateusllemosf@gmail.com">mateusllemosf@gmail.com</a>
-        <button id="copy"><svg class="i copy" aria-hidden="true"><use href="#copy-icon"/></svg><span class="sr"><span data-en="Copy email">Copiar e-mail</span></span></button>
+        <button id="copy"><svg class="i copy" aria-hidden="true"><use href="#copy-icon"/></svg><span class="sr"><span data-pt="Copiar e-mail" data-es="Copiar correo">Copy email</span></span></button>
       </div>
       <div class="copy-info" role="status"></div>
-      <div class="contacts"><a href="https://github.com/JiyuHenko" target="_blank" rel="noreferrer"><span data-en="GitHub">GitHub</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.linkedin.com/in/jiyu-henko-539253332/" target="_blank" rel="noreferrer"><span data-en="LinkedIn">LinkedIn</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.custommind.com.br/" target="_blank" rel="noreferrer"><span data-en="Custom Mind">Custom Mind</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="contacts"><a class="resume " href="assets/mateus-lemos-en.pdf" download><svg class="i download" aria-hidden="true"><use href="#download"/></svg><span data-pt="Currículo" data-es="Currículum">Résumé</span></a><a href="https://github.com/JiyuHenko" target="_blank" rel="noreferrer"><span data-pt="GitHub" data-es="GitHub">GitHub</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.linkedin.com/in/jiyu-henko-539253332/" target="_blank" rel="noreferrer"><span data-pt="LinkedIn" data-es="LinkedIn">LinkedIn</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.custommind.com.br/" target="_blank" rel="noreferrer"><span data-pt="Custom Mind" data-es="Custom Mind">Custom Mind</span> <svg class="i arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
     </div>
   </section>
 </main>
-<footer class="wrap"><small>© <span id="year">2026</span> Mateus Lemos Figueiredo</small><a href="#top"><span data-en="Back to top">Voltar ao topo</span> <svg class="i down" aria-hidden="true"><use href="#down"/></svg></a></footer>
+<footer class="wrap"><small>© <span id="year">2026</span> Mateus Lemos Figueiredo</small><a href="#top"><span data-pt="Voltar ao topo" data-es="Volver arriba">Back to top</span> <svg class="i down" aria-hidden="true"><use href="#down"/></svg></a></footer>
 
 <dialog id="window" aria-labelledby="window-title">
-  <button class="dismiss" aria-label="Fechar / Close" autofocus><svg class="i close" aria-hidden="true"><use href="#close"/></svg></button>
+  <button class="dismiss" aria-label="Close" autofocus><svg class="i close" aria-hidden="true"><use href="#close"/></svg></button>
   <div class="illustration"></div>
   <div class="inside"><h2 id="window-title"></h2><div id="contents"></div></div>
 </dialog>

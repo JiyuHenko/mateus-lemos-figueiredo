@@ -10,26 +10,29 @@
   const dialog = $('#window');
   const contents = $('#contents');
   const illustration = $('.illustration');
-  const tr = (pt, en) => language === 'en' ? en : pt;
+  const tr = (pt, en, es) => ({pt,en,es})[language];
   const params = new URLSearchParams(location.search);
-  let language = 'pt';
+  let language = 'en';
   let music = null;
   let disposeGame;
   let lastTrigger;
 
   function setLang(code) {
-    language = code === 'en' ? 'en' : 'pt';
-    document.documentElement.lang = tr('pt-BR','en');
-    document.title = 'Mateus Lemos Figueiredo · ' + tr('Software, jogos e experiências 3D','Software, games and 3D experiences');
-    document.querySelectorAll('[data-en]').forEach(el => {
-      if (!el.hasAttribute('data-pt')) el.dataset.pt = el.textContent;
+    language = ['pt','es'].includes(code) ? code : 'en';
+    document.documentElement.lang = tr('pt-BR','en','es');
+    document.title = 'Mateus Lemos Figueiredo · ' + tr('Software, jogos e experiências 3D','Software, games and 3D experiences','Software, juegos y experiencias 3D');
+    document.querySelectorAll('[data-pt]').forEach(el => {
+      if (!el.hasAttribute('data-en')) el.dataset.en = el.textContent;
       el.textContent = el.dataset[language];
     });
     $$('[data-case]').forEach(link => {
-      link.href = 'cases/' + link.dataset.case + tr('.pt.html','.html');
+      link.href = 'cases/' + link.dataset.case + tr('.pt.html','.html','.es.html');
     });
     $('#locale').textContent = language.toUpperCase();
-    langToggle.setAttribute('aria-label',tr('PT · Idioma', 'EN · Language'));
+    langToggle.setAttribute('aria-label',tr('PT · Idioma', 'EN · Language', 'ES · Idioma'));
+    $$('.resume').forEach(a => a.href = 'assets/mateus-lemos-'+language+'.pdf');
+    $('.dismiss').setAttribute('aria-label',tr('Fechar','Close','Cerrar'));
+    $('.cat').setAttribute('aria-label',tr('Jogar','Play','Jugar'));
     $$('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
     $('.copy-info').textContent = '';
     updateSoundLabel();
@@ -118,7 +121,7 @@
       title.textContent = { violet:'Violet', guard:'Playwright', sdlc:'Agentic SDLC' }[demo];
       window.openExperiment(contents, demo, language);
     } else {
-      title.textContent = tr('Gato nos telhados','Rooftop Cat');
+      title.textContent = tr('Gato nos telhados','Rooftop Cat','Gato en los tejados');
       disposeGame = window.startCatGame(contents, language);
     }
     if (!dialog.open) dialog.showModal();
@@ -140,12 +143,12 @@
       video.controls = true;
       video.playsInline = true;
       video.muted = true;
-      video.setAttribute('aria-label', tr('Curta do rei Pudim, legendado em português','King Pudim short, captioned in Portuguese'));
+      video.setAttribute('aria-label', tr('Curta do rei Pudim, legendado em português','King Pudim short, captioned in Portuguese','Corto del rey Pudim con subtítulos en portugués'));
       video.src = play.href;
       illustration.replaceChildren(video);
       video.play().catch(() => { /* The player and original link remain available. */ });
       play.removeAttribute('data-film');
-      play.textContent = tr('Abrir vídeo em outra aba','Open video in new tab');
+      play.textContent = tr('Abrir vídeo em outra aba','Open video in new tab','Abrir vídeo en otra pestaña');
       dialog.scrollTop = 0;
       video.focus({preventScroll:true});
     }
@@ -170,13 +173,13 @@
     const status = $('.copy-info');
     try {
       await navigator.clipboard.writeText(email.textContent);
-      status.textContent = tr('E-mail copiado!','Email copied!');
+      status.textContent = tr('E-mail copiado!','Email copied!','¡Correo copiado!');
     } catch {
       const range = document.createRange();
       range.selectNodeContents(email);
       window.getSelection().removeAllRanges();
       window.getSelection().addRange(range);
-      status.textContent = tr('Selecione Copiar no menu do dispositivo.','Choose Copy from your device menu.');
+      status.textContent = tr('Selecione Copiar no menu do dispositivo.','Choose Copy from your device menu.','Elige Copiar en el menú de tu dispositivo.');
     }
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => { status.textContent = ''; }, 3500);
@@ -228,9 +231,9 @@
     };
   }
   function updateSoundLabel() {
-    $('#sound-label').textContent = tr('Som','Sound') + (music ? ' on' : ' off');
+    $('#sound-label').textContent = music ? tr('Som on','Sound on','Con sonido') : tr('Som off','Sound off','Sin sonido');
     sound.setAttribute('aria-pressed',String(!!music));
-    sound.setAttribute('aria-label', $('#sound-label').textContent + tr(' · Música ambiente', ' · Background music'));
+    sound.setAttribute('aria-label', $('#sound-label').textContent + tr(' · Música ambiente', ' · Background music',' · Música de fondo'));
   }
   if (!window.AudioContext) sound.hidden = true;
   sound.addEventListener('click', () => {
@@ -254,6 +257,6 @@
   }
   let saved;
   try { saved = localStorage.getItem('ml-language'); } catch { /* Optional. */ }
-  setLang(params.get('lang') || saved || 'pt');
+  setLang(params.get('lang') || saved || 'en');
   $('#year').textContent = new Date().getFullYear();
 })();

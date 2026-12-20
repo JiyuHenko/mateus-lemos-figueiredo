@@ -25,7 +25,7 @@ nav a[aria-current]::after{content:"";position:absolute;bottom:2px;left:1px;righ
 /* Skyline */
 .hero{display:grid;align-items:center;isolation:isolate;position:relative;overflow:hidden;min-height:clamp(642px,48.8vw,900px);padding:112px 0 84px;background:#090822}
 .landscape,.landscape:after,.sparkles{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.landscape img{width:100%;height:100%;object-fit:fill;position:relative;z-index:-2}
+.landscape :is(img,canvas){width:100%;height:100%;object-fit:fill;position:absolute;inset:0;z-index:-2}
 .landscape:after{content:"";background:linear-gradient(0deg,var(--bg) 0%,rgba(9,10,20,.75) 6%,transparent 25%,transparent 75%,#06071a55),linear-gradient(90deg,#09091bcc 0%,#0b0b1fc9 24%,#09091c99 39%,transparent 58%)}
 .intro{pointer-events:none}
 .intro a{pointer-events:auto}
@@ -169,7 +169,7 @@ dialog h2{font-size:clamp(27px,3vw,38px);margin-bottom:24px;padding-right:42px}
   .primary{font-size:15px;height:49px;gap:14px;padding:0 21px}
   .socials{gap:6px}
   .socials a{width:34px}
-  .landscape img{width:132%;max-width:none;left:-21%}
+  .landscape :is(img,canvas){width:132%;max-width:none;left:-21%}
   .cat{left:89%;width:9%}
   .landscape:after{background:linear-gradient(0deg,var(--bg),transparent 26%,transparent 62%,#06071a60),linear-gradient(90deg,#09091ee0 10%,#090921bb 39%,transparent 62%)}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -212,7 +212,7 @@ dialog h2{font-size:clamp(27px,3vw,38px);margin-bottom:24px;padding-right:42px}
   .socials .i{width:21px;height:21px}
   .socials .mail{width:24px;height:24px}
   .landscape{position:relative;width:100%;height:min(83vw,465px);margin:-9vw 0 0}
-  .landscape img{width:100%;height:100%;left:0;object-fit:cover;object-position:98% center}
+  .landscape :is(img,canvas){width:100%;height:100%;left:0;object-fit:cover;object-position:98% center}
   .landscape:after{background:linear-gradient(0deg,var(--bg) 0%,#090a1488 11%,transparent 28%,transparent 67%,#0b0b25 99%)}
   .cat{left:auto;right:16%;width:13%;height:min(15vw,84px);top:auto;bottom:min(21vw,116px)}
   .hero-bottom{bottom:12px;justify-content:flex-end}
@@ -268,4 +268,98 @@ dialog h2{font-size:clamp(27px,3vw,38px);margin-bottom:24px;padding-right:42px}
   .filters,.tools,.hero-bottom,.cat,#playground,.dismiss,#copy{display:none}
   .project .detail{display:block}
   .project button[data-project]:after{content:none}
+}
+
+/* The sky overlays share the exact framing of the original illustration. */
+#motion{width:40px;justify-content:center;padding:0;color:#d9c6ff}
+#motion .i{width:16px}
+#motion[aria-pressed=false] .resume-motion,#motion[aria-pressed=true] .pause{display:none}
+.paused :is(.sparkles i,.hello b){animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .landscape :is(canvas,.clear),#motion{display:none}
+}
+.actions{gap:14px}
+.resume{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#e5dafc;border-radius:40px;font-size:15px;font-weight:750;border:1px solid #d7c0ff55;padding:11px 22px;background:#14142a9c;white-space:nowrap}
+.resume .i{width:18px;color:#cfb8ff}
+.intro-resume{height:54px}
+.resume:hover{color:white;background:#312454;border-color:#bd9aff;transform:translateY(-2px)}
+.socials{gap:8px;margin-left:5px}
+.socials:before{display:none}
+.socials a:last-child{display:none}
+.contacts .resume{border:0;background:none;padding:0}
+.contacts .resume:hover{transform:none}
+.jobs{position:relative;margin-left:8px;padding-left:40px}
+.jobs:before{content:"";position:absolute;left:0;top:47px;bottom:30px;width:1px;background:linear-gradient(#c39eff,#7660aa8c 72%,transparent)}
+.jobs article{position:relative;border:0;padding:32px 0}
+.jobs article+article{border-top:1px solid var(--line)}
+.jobs article:before{content:'';position:absolute;left:-45px;top:45px;width:11px;height:11px;background:var(--accent);box-shadow:0 0 0 5px var(--bg),0 0 17px #bb86ffb5;transition:transform .3s}
+.jobs article:hover:before{transform:scale(1.25)}
+.jobs .date{margin:12px 0 0;color:#c2b2ed;font:500 13px/1.5 var(--mono)}
+.jobs .read{margin-top:12px}
+.skills-list{display:grid;grid-template-columns:1fr 1fr;column-gap:5%}
+.skills-list article{display:flex;align-items:flex-start;gap:21px;padding:27px 0 32px;border-top:1px solid var(--line)}
+.skills-list .i{width:30px;height:30px;color:var(--accent);stroke-width:1.55;filter:drop-shadow(0 0 10px #a68afa5c)}
+.skills-list article:nth-child(4n+2) .i,.skills-list article:nth-child(4n+3) .i{color:#ffadbe}
+.skills-list h3{font-size:clamp(21px,1.65vw,28px);letter-spacing:-.038em;margin-bottom:10px}
+.skills-list p{max-width:52ch;font-size:15px;line-height:1.8}
+.role{text-wrap:balance}
+html[lang=es] .role{font-size:clamp(17px,1.72vw,31px)}
+.project button[data-project]{transition:color .22s}
+.project:hover .cover{box-shadow:0 0 0 1px #cab2ff80,0 16px 45px #6d40ca26}
+.cover{transition:box-shadow .32s}
+.project:hover .cover img{transform:scale(1.045)}
+@media(min-width:961px) and (max-width:1180px){
+  .socials a{width:33px}
+  .landscape :is(img,canvas){width:113%;max-width:none;left:-9%}
+  .cat{left:85%}
+}
+.about .education{border-top:1px solid var(--line);padding-top:20px;font-size:15px}
+.education strong{color:var(--text)}
+@media(min-width:961px) and (max-width:1090px){
+  nav{gap:1.8vw;font-size:14px}
+  .tools{gap:14px}
+}
+@media(max-width:1070px){
+  .socials{gap:3px;margin-left:0}
+  .actions{gap:10px}
+  .intro-resume,.primary{height:48px;padding:0 18px;font-size:15px;gap:10px}
+  .skills-list article{gap:15px}
+  .skills-list p{font-size:14px}
+}
+@media(max-width:960px) and (min-width:731px){
+  .socials{display:none}
+  .role{max-width:47vw}
+  .bar-inner nav{gap:14px;font-size:13px}
+  .bar-inner .tools{gap:10px}
+  .bar-inner .outline{padding:0 12px}
+}
+@media(max-width:730px){
+  .actions{gap:12px}
+  .intro-resume,.primary{font-size:14px;padding-inline:14px;gap:8px;height:46px}
+  .intro-resume{background:#15132ccc}
+  .intro-resume .i{width:16px}
+  .socials{display:none}
+  .explore{display:none}
+  #motion{width:38px}
+  .jobs{padding-left:24px}
+  .jobs article{padding:23px 0 28px}
+  .jobs:before{top:32px}
+  .jobs article:before{top:32px;left:-28px;width:9px;height:9px}
+  .jobs .date{margin-top:5px;font-size:12px}
+  .jobs h4{margin:16px 0 10px;line-height:1.3}
+  .skills-list{grid-template-columns:1fr}
+  .skills-list article{padding:22px 0}
+  .skills-list h3{font-size:20px}
+  .skills-list .i{width:24px;height:24px}
+  #skills .section-head{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  #skills .resume{font-size:13px;padding:8px 11px;gap:6px}
+  .contacts{gap:18px 24px}
+  .contacts .resume{display:none}
+  .role{max-width:100%}
+  :lang(es) .role{max-width:22ch}
+}
+@media(max-width:380px){
+  .intro-resume,.primary{padding-inline:13px;gap:7px;font-size:13px}
+  .actions{gap:9px}
+  #skills .section-head h2{font-size:22px}
 }

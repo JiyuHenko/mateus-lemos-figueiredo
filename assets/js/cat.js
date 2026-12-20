@@ -15,6 +15,12 @@
       resume: 'Resume', replay: 'Play again', paused: 'Paused', end: 'Time’s up',
       record: 'New high score!', help: 'Catch stars in 30 seconds. Use ← →, move your mouse or tap the sky.',
       scene: 'A black cat on a rooftop under falling stars.', caught: n => n === 1 ? '1 star' : n + ' stars'
+    },
+    es: {
+      score: 'Estrellas', best: 'Récord', time: 'Tiempo', play: 'Jugar', pause: 'Pausar',
+      resume: 'Continuar', replay: 'Volver a jugar', paused: 'En pausa', end: '¡Se acabó el tiempo!',
+      record: '¡Nuevo récord!', help: 'Atrapa estrellas durante 30 segundos. Usa las flechas ← →, mueve el ratón o toca el cielo.',
+      scene: 'Un gato negro en un tejado bajo una lluvia de estrellas.', caught: n => n === 1 ? '1 estrella' : n + ' estrellas'
     }
   };
 
@@ -199,6 +205,7 @@
     const t = copy[lang] || copy.pt;
     const root = document.createElement('div');
     root.className = 'rooftops';
+    root.lang = lang === 'es' || lang === 'en' ? lang : 'pt-BR';
     root.innerHTML = `
       <style>${styles}</style>
       <div class="rt-hud">

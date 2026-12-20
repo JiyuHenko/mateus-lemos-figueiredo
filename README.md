@@ -1,22 +1,25 @@
 # Mateus Lemos Figueiredo · Jiyu Henko
 
-[Portfólio](https://jiyuhenko.github.io/mateus-lemos-figueiredo/) · [English](https://jiyuhenko.github.io/mateus-lemos-figueiredo/?lang=en) · [Custom Mind](https://www.custommind.com.br/)
+[English](https://jiyuhenko.github.io/mateus-lemos-figueiredo/?lang=en) · [Português](https://jiyuhenko.github.io/mateus-lemos-figueiredo/?lang=pt) · [Español](https://jiyuhenko.github.io/mateus-lemos-figueiredo/?lang=es) · [Custom Mind](https://www.custommind.com.br/)
 
-Site pessoal em português e inglês sobre desenvolvimento de jogos, mídia em Three.js, engenharia de software e IA aplicada. A página reúne seis projetos, minha experiência profissional e um laboratório com exemplos interativos.
+Portfólio sobre desenvolvimento de jogos, mídia em Three.js, engenharia de software e IA aplicada. A página reúne seis projetos, experiência, habilidades e um laboratório interativo.
 
 ## Como explorar
 
+- O site abre em inglês e lembra a escolha do visitante. O currículo, os estudos de caso e as demonstrações acompanham o idioma selecionado.
+- Passe o cursor ou toque nas nuvens. O controle de pausa congela a animação. A preferência de movimento reduzido mantém a ilustração estática.
 - O botão **Minigame** e o gato no telhado abrem uma partida de 30 segundos. Use as setas do teclado, o mouse ou o toque. O recorde fica no dispositivo.
 - O som é opcional. Uma sequência original de notas é sintetizada pela Web Audio API.
 - Os filtros mostram projetos por área. Cada ficha apresenta meu trabalho e os links públicos disponíveis. O filme do Método Pudim é carregado do site do projeto somente quando alguém pede para assistir.
 - No laboratório, os exemplos de Violet, Playwright e Agentic SDLC são fictícios. As simulações rodam no navegador, sem consultar APIs de empregadores, executar o código do editor ou acessar arquivos do visitante.
-- Os estudos de caso continuam disponíveis em inglês nas URLs originais e têm versões em português na pasta `cases/`.
+- Os estudos de caso continuam disponíveis em inglês nas URLs originais e têm versões em português e espanhol na pasta `cases/`.
 
 ## Desenvolvimento
 
-Site estático em HTML, CSS e JavaScript, publicado pelo GitHub Pages a partir de `main`. Abra `index.html` ou sirva a raiz com `python -m http.server 8000`. Não há etapa de compilação.
+Site estático em HTML, CSS e JavaScript, publicado pelo GitHub Pages a partir de `main`. Para testar a animação, sirva a raiz com `python -m http.server 8000`. Não há etapa de compilação.
 
-- Edite os textos em português e os atributos `data-en` em `index.html`. As fichas alimentam as janelas de detalhes.
+- Edite os textos em inglês e os atributos `data-pt` e `data-es` em `index.html`. As fichas alimentam as janelas de detalhes.
+- `assets/js/sky.js` extrai as cores e posições das nuvens de `skyline.webp` e desenha partículas sobre `clear-sky.webp` com WebGL. As duas artes compartilham o enquadramento de 1860 × 846. Sem WebGL, a ilustração original permanece visível.
 - A navegação, o idioma, o som e as janelas ficam em `assets/js/site.js`. O minigame e o laboratório usam `cat.js` e `lab.js`.
 - Os estilos compartilhados ficam em `assets/css/base.css`. A página inicial, os artigos e as simulações têm folhas de estilo próprias.
 

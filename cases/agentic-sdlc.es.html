@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cómo Mateus Lemos Figueiredo delimita cada tarea, revisa el trabajo de los agentes de programación y comprueba los resultados antes de la entrega.">
+  <title>Agentic SDLC — Cómo trabajo con agentes de programación | Mateus Lemos</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="pt-BR" href="agentic-sdlc.pt.html">
+  <link rel="alternate" hreflang="en" href="agentic-sdlc.html">
+  <link rel="alternate" hreflang="es" href="agentic-sdlc.es.html">
+  <link rel="stylesheet" href="../assets/css/cases.css">
+</head>
+<body>
+  <header class="case-header">
+    <div class="wrap">
+      <a href="../index.html?lang=es#work">← Mateus / Jiyu</a>
+      <nav class="case-lang" aria-label="Idioma">
+        <a href="agentic-sdlc.pt.html" lang="pt-BR" hreflang="pt-BR" aria-label="PT · Português">PT</a>
+        <span aria-hidden="true">/</span>
+        <a href="agentic-sdlc.html" lang="en" hreflang="en" aria-label="EN · English">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="agentic-sdlc.es.html" lang="es" hreflang="es" aria-label="ES · Español" aria-current="page">ES</a>
+      </nav>
+      <a href="violet.es.html">Violet →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero wrap">
+      <p class="eyebrow">Ingeniería de software · Agentes de programación</p>
+      <h1>Agentic SDLC</h1>
+      <p class="lede">
+        Cuando uso Codex u otro agente de programación, empiezo con dos preguntas.
+        <strong>¿Qué puede modificar el agente? ¿Cómo voy a comprobar que el cambio funcionó?</strong>
+      </p>
+      <div class="case-facts">
+        <div class="case-fact"><strong>Contexto</strong><span>Consultar el código y las instrucciones del proyecto antes de editar.</span></div>
+        <div class="case-fact"><strong>Verificación</strong><span>Probar el comportamiento que importa a quien usa el producto.</span></div>
+        <div class="case-fact"><strong>Continuidad</strong><span>Registrar los avances en el repositorio para retomar el trabajo en otra sesión.</span></div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <section class="case-block">
+        <h2>El problema que encontré</h2>
+        <p>Un agente puede trabajar en varias partes del repositorio a la vez. Si sigue una instrucción desactualizada, puede modificar archivos ajenos a la tarea y darla por terminada sin probar el comportamiento esperado. Averiguar qué cambió y repetir todas las pruebas en cada intento consume tiempo y recursos.</p>
+        <p>En mis proyectos, empecé a anotar las decisiones que tomaba una y otra vez. Algunas se convirtieron en instrucciones del repositorio. Otras pasaron a ser comprobaciones automáticas. Reuní los ejemplos que puedo compartir en un proyecto público que cualquier equipo puede adaptar.</p>
+        <div class="evidence-links">
+          <a href="https://github.com/JiyuHenko/agentic-sdlc-reference" target="_blank" rel="noreferrer">Ver el proyecto de referencia en GitHub ↗</a>
+        </div>
+      </section>
+
+      <section class="case-block">
+        <h2>Cómo guío cada cambio</h2>
+        <ul>
+          <li><strong>Estudio el proyecto.</strong> Reviso el estado del repositorio, los archivos implicados y los cambios que ya han hecho otras personas.</li>
+          <li><strong>Clasifico la tarea.</strong> Un experimento, una corrección puntual y un cambio de arquitectura requieren distintos niveles de planificación y revisión.</li>
+          <li><strong>Delimito el alcance.</strong> Anoto qué archivos y dependencias intervienen, qué riesgos existen y qué pruebas demostrarán el resultado esperado.</li>
+          <li><strong>Confirmo qué se guardó.</strong> Después de un cambio importante en un sistema remoto, consulto los datos directamente en la fuente.</li>
+          <li><strong>Examino qué demuestra cada prueba.</strong> Un informe de resultados solo ayuda cuando la prueba cubre el comportamiento que motivó el cambio.</li>
+          <li><strong>Dejo puntos de control.</strong> En tareas largas, guardo los avances en el repositorio remoto. Así puedo retomar el trabajo desde ese punto en la próxima sesión.</li>
+          <li><strong>Distribuyo las comprobaciones.</strong> Durante el desarrollo, doy prioridad a las pruebas rápidas. Reservo las más lentas para la versión candidata al lanzamiento.</li>
+          <li><strong>Aprendo de los errores recurrentes.</strong> Según la causa, actualizo una regla, automatizo una prueba, creo una plantilla reutilizable o reviso la arquitectura.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>De la lectura del código a la entrega</h2>
+        <pre>01  Leer el código y las instrucciones del proyecto
+02  Preservar los cambios existentes
+03  Clasificar el cambio
+04  Escribir un plan breve
+05  Implementar una parte que se pueda probar por separado
+06  Comprobar el comportamiento durante el uso
+07  Ejecutar las pruebas rápidas
+08  Guardar los avances en el repositorio remoto en tareas largas
+09  Volver a consultar los datos importantes en el servidor
+10  Preparar la versión candidata al lanzamiento
+    • Integración continua completa
+    • Compilación o exportación
+    • Comprobaciones de seguridad
+    • Revisión visual y pruebas en ejecución
+11  Revisar los cambios en el código y los archivos generados
+12  Anotar lo que queda por confirmar
+13  Evitar que se repitan los errores detectados</pre>
+      </section>
+
+      <section class="case-block">
+        <h2>¿Qué cuenta como evidencia?</h2>
+        <p>Una captura puede mostrar la página equivocada. Un archivo puede contener datos de la versión anterior. El servicio de publicación puede confirmar el envío mientras el sitio todavía muestra la versión antigua. Incluso pueden pasar todas las pruebas sin que se haya comprobado lo que pidió el usuario.</p>
+        <div class="callout">Para comprobar una corrección en el botón Guardar, cambio un valor, lo guardo y recargo la página. ¿Sigue ahí el valor que acabo de editar?</div>
+      </section>
+
+      <section class="case-block">
+        <h2>Cómo organicé las pruebas en Project Fit</h2>
+        <p>En Project Fit, cada propuesta de cambio pasa por una etapa rápida de integración continua (CI). En ella se revisan el archivo que fija las versiones de las dependencias, las reglas de código y formato, los tipos de TypeScript y las propias herramientas de validación. También se ejecutan pruebas unitarias y de integración.</p>
+        <p>Cuando una versión está lista para la revisión final, ejecuto las exportaciones más lentas y reúno las evidencias visuales. Así puedo revisar varios cambios pequeños y reservar el coste de las comprobaciones completas para la entrega.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>Quién controla los datos del producto</h2>
+        <p>Aplico el mismo principio a las funciones de IA que incorporo a los productos. En uno de mis proyectos, el modelo recibe únicamente los datos necesarios para interpretar una situación. El servidor guarda el progreso, controla el acceso y gestiona la identidad y la facturación. La IA no puede modificar esos registros por su cuenta.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>Qué quiero explorar ahora</h2>
+        <ul>
+          <li>Definir los datos y tipos que intercambian los agentes al planificar, implementar, revisar y publicar un cambio.</li>
+          <li>Reforzar las reglas de las herramientas que modifican datos o manejan credenciales.</li>
+          <li>Vincular automáticamente cada resultado con las pruebas, capturas, registros de ejecución o consultas al servidor que lo confirman.</li>
+          <li>Crear ejemplos que otros equipos puedan adaptar y usar para formar a sus integrantes.</li>
+          <li>Medir las entregas, la fiabilidad y la calidad de las revisiones junto con el volumen de código producido.</li>
+        </ul>
+      </section>
+
+      <div class="case-footer"><a href="../index.html?lang=es#work">← Volver a los proyectos</a></div>
+    </div>
+  </main>
+</body>
+</html>
