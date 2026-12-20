@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Como Mateus Lemos Figueiredo define o escopo de uma tarefa, revisa o trabalho de agentes de programação e confirma o resultado antes da entrega.">
+  <title>Agentic SDLC — Como trabalho com agentes de programação | Mateus Lemos</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="pt-BR" href="agentic-sdlc.pt.html">
+  <link rel="alternate" hreflang="en" href="agentic-sdlc.html">
+  <link rel="stylesheet" href="../assets/css/cases.css">
+</head>
+<body>
+  <header class="case-header">
+    <div class="wrap">
+      <a href="../index.html?lang=pt#work">← Mateus / Jiyu</a>
+      <nav class="case-lang" aria-label="Idioma">
+        <a href="agentic-sdlc.pt.html" lang="pt-BR" hreflang="pt-BR" aria-label="PT · Português" aria-current="page">PT</a>
+        <span aria-hidden="true">/</span>
+        <a href="agentic-sdlc.html" lang="en" hreflang="en" aria-label="EN · English">EN</a>
+      </nav>
+      <a href="violet.pt.html">Violet →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero wrap">
+      <p class="eyebrow">Engenharia de software · Agentes de programação</p>
+      <h1>Agentic SDLC</h1>
+      <p class="lede">
+        Quando uso o Codex ou outro agente de programação, começo com duas perguntas.
+        <strong>O que o agente pode alterar? Como vou confirmar que a mudança funcionou?</strong>
+      </p>
+      <div class="case-facts">
+        <div class="case-fact"><strong>Contexto</strong><span>Consultar o código e as instruções do projeto antes de editar.</span></div>
+        <div class="case-fact"><strong>Verificação</strong><span>Testar o comportamento que importa para quem usa o produto.</span></div>
+        <div class="case-fact"><strong>Continuidade</strong><span>Registrar o progresso no repositório para retomar em outra sessão.</span></div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <section class="case-block">
+        <h2>O problema que encontrei</h2>
+        <p>Um agente consegue trabalhar em várias partes do repositório ao mesmo tempo. Com uma instrução desatualizada, pode acabar alterando arquivos fora do pedido e declarar a tarefa concluída sem testar o comportamento esperado. Descobrir o que mudou e repetir todos os testes a cada tentativa custa tempo e recursos.</p>
+        <p>Nos projetos em que trabalho, comecei a registrar as decisões que se repetiam. Algumas viraram instruções no repositório. Outras se tornaram verificações automáticas. Reuni os exemplos que posso compartilhar em um projeto público que qualquer equipe pode adaptar.</p>
+        <div class="evidence-links">
+          <a href="https://github.com/JiyuHenko/agentic-sdlc-reference" target="_blank" rel="noreferrer">Abrir o projeto de referência no GitHub ↗</a>
+        </div>
+      </section>
+
+      <section class="case-block">
+        <h2>Como oriento uma mudança</h2>
+        <ul>
+          <li><strong>Leio o projeto.</strong> Confiro o estado do repositório, os arquivos envolvidos e as mudanças que outras pessoas já fizeram.</li>
+          <li><strong>Classifico a tarefa.</strong> Um experimento, uma correção pontual e uma mudança de arquitetura pedem níveis diferentes de planejamento e revisão.</li>
+          <li><strong>Delimito o escopo.</strong> Registro arquivos, dependências, riscos e os testes que vão demonstrar o resultado esperado.</li>
+          <li><strong>Confirmo o que foi salvo.</strong> Depois de uma alteração importante em um sistema remoto, consulto o dado diretamente na origem.</li>
+          <li><strong>Examino o que cada teste prova.</strong> Um relatório de sucesso só ajuda quando o teste cobre o comportamento que motivou a mudança.</li>
+          <li><strong>Deixo pontos de retomada.</strong> Em trabalhos longos, salvo as etapas concluídas no repositório remoto. A próxima sessão pode partir daquele estado.</li>
+          <li><strong>Distribuo as verificações.</strong> Durante o desenvolvimento, priorizo testes rápidos. Reservo as verificações mais demoradas para a versão candidata à publicação.</li>
+          <li><strong>Aprendo com os erros recorrentes.</strong> Conforme a causa, atualizo uma regra, automatizo um teste, crio um modelo reutilizável ou revejo a arquitetura.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>Da leitura do código à entrega</h2>
+        <pre>01  Ler o código e as instruções do projeto
+02  Preservar as alterações existentes
+03  Classificar a mudança
+04  Escrever um plano curto
+05  Implementar uma parte que faça sentido testar
+06  Conferir o comportamento em uso
+07  Rodar as verificações rápidas
+08  Salvar o progresso remoto em tarefas longas
+09  Reler os dados importantes gravados no servidor
+10  Preparar a versão candidata à publicação
+    • Integração contínua completa
+    • Compilação ou exportação
+    • Verificações de segurança
+    • Revisão visual e testes em execução
+11  Revisar o código alterado e os arquivos gerados
+12  Registrar o que ainda falta confirmar
+13  Prevenir a repetição dos erros encontrados</pre>
+      </section>
+
+      <section class="case-block">
+        <h2>O que conta como evidência?</h2>
+        <p>Uma captura pode mostrar a página errada. Um arquivo pode conter dados da versão anterior. Um serviço de publicação pode confirmar o envio enquanto o site ainda exibe a versão antiga. Até uma bateria de testes pode passar sem verificar o que o usuário pediu.</p>
+        <div class="callout">Para conferir uma correção no botão Salvar, eu salvo um valor e recarrego a página. O valor que acabei de editar continua lá?</div>
+      </section>
+
+      <section class="case-block">
+        <h2>Como dividi os testes no Project Fit</h2>
+        <p>No Project Fit, cada proposta de mudança passa por uma etapa rápida de integração contínua (CI). Ela confere o arquivo que fixa as versões das dependências, as regras de código e a formatação, os tipos do TypeScript e as próprias ferramentas de validação. Também executa testes unitários e de integração.</p>
+        <p>Quando uma versão fica pronta para revisão final, rodo as exportações mais demoradas e reúno as evidências visuais. Assim, consigo revisar várias mudanças pequenas e pagar o custo das verificações completas na hora da entrega.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>Quem controla os dados do produto</h2>
+        <p>Aplico o mesmo princípio em recursos de IA dentro de produtos. Em um dos projetos, o modelo recebe apenas os dados necessários para interpretar uma situação. O servidor mantém os registros de progresso, controla os acessos e cuida da identidade e da cobrança. A interpretação gerada pela IA não pode alterar esses registros por conta própria.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>O que quero explorar a seguir</h2>
+        <ul>
+          <li>Definir os dados e os tipos que os agentes trocam ao planejar, implementar, revisar e publicar uma mudança.</li>
+          <li>Reforçar as regras para ferramentas que alteram dados ou lidam com credenciais.</li>
+          <li>Vincular automaticamente cada resultado aos testes, capturas, registros de execução ou consultas ao servidor que o confirmam.</li>
+          <li>Criar exemplos que outras equipes possam adaptar e ensinar internamente.</li>
+          <li>Medir entregas, confiabilidade e qualidade da revisão junto com o volume de código produzido.</li>
+        </ul>
+      </section>
+
+      <div class="case-footer"><a href="../index.html?lang=pt#work">← Voltar aos projetos</a></div>
+    </div>
+  </main>
+</body>
+</html>

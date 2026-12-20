@@ -1,45 +1,27 @@
-# Mateus Lemos Figueiredo — a personal workbench
+# Mateus Lemos Figueiredo · Jiyu Henko
 
-Personal portfolio for **Mateus Lemos Figueiredo (Jiyu Henko)**, with selected experiments in applied AI, developer tools, browser automation, and software engineering.
+[Portfólio](https://jiyuhenko.github.io/mateus-lemos-figueiredo/) · [English](https://jiyuhenko.github.io/mateus-lemos-figueiredo/?lang=en) · [Custom Mind](https://www.custommind.com.br/)
 
-**Live site (main branch):** https://jiyuhenko.github.io/mateus-lemos-figueiredo/
+Site pessoal em português e inglês sobre desenvolvimento de jogos, mídia em Three.js, engenharia de software e IA aplicada. A página reúne seis projetos, minha experiência profissional e um laboratório com exemplos interativos.
 
-## Design
+## Como explorar
 
-A handmade-feeling brainstorm wall: a pinboard of independent project notes, taped paper, irregular annotations, and a warm cream / terracotta / sage / lilac palette. The homepage is intentionally more personal than a traditional case-study grid.
+- O botão **Minigame** e o gato no telhado abrem uma partida de 30 segundos. Use as setas do teclado, o mouse ou o toque. O recorde fica no dispositivo.
+- O som é opcional. Uma sequência original de notas é sintetizada pela Web Audio API.
+- Os filtros mostram projetos por área. Cada ficha apresenta meu trabalho e os links públicos disponíveis. O filme do Método Pudim é carregado do site do projeto somente quando alguém pede para assistir.
+- No laboratório, os exemplos de Violet, Playwright e Agentic SDLC são fictícios. As simulações rodam no navegador, sem consultar APIs de empregadores, executar o código do editor ou acessar arquivos do visitante.
+- Os estudos de caso continuam disponíveis em inglês nas URLs originais e têm versões em português na pasta `cases/`.
 
-- **Violet:** 2024 tool-using assistant prototype and linked historical evidence.
-- **Test Architecture Validator:** a small, fictional, browser-side demonstration of generic automated-test quality checks.
-- **Agentic SDLC Reference:** principles and practices for evidence-based coding-agent workflows.
-- **Custom Mind:** customer-facing product and software work.
+## Desenvolvimento
 
-There are three **fictional, browser-only educational interactions** in the workbench: Violet approval flow, a simplified Playwright code-check sketch, and a fast-vs-release-gates comparison. These are not live tools, do not execute user code, and do not call employer systems or external APIs.
+Site estático em HTML, CSS e JavaScript, publicado pelo GitHub Pages a partir de `main`. Abra `index.html` ou sirva a raiz com `python -m http.server 8000`. Não há etapa de compilação.
 
-### Confidentiality boundary
+- Edite os textos em português e os atributos `data-en` em `index.html`. As fichas alimentam as janelas de detalhes.
+- A navegação, o idioma, o som e as janelas ficam em `assets/js/site.js`. O minigame e o laboratório usam `cat.js` e `lab.js`.
+- Os estilos compartilhados ficam em `assets/css/base.css`. A página inicial, os artigos e as simulações têm folhas de estilo próprias.
 
-The **Test Architecture Validator** is an educational, JavaScript-only demo with **fictional Playwright examples** and generic checks. It is **not** a port of any workplace project or tool. It includes no private naming conventions, proprietary rules, internal paths, real tests, credentials, or business systems. Public employment information is unrelated to this demo; the portfolio is not affiliated with or endorsed by any employer.
+## Créditos
 
-Any future technical material inspired by workplace projects must be reviewed independently for intellectual-property rights, employer policies, and confidentiality obligations. Private customer and employer code stays private.
+As imagens dos projetos Games Retrô, Custom Mind, Expedição Compostela e Método Pudim são dos respectivos projetos. A cena de abertura e a ilustração conceitual do Vault PvP foram criadas para este portfólio com o ImageGen. A imagem do Vault PvP é uma interpretação artística. A imagem da Custom Mind usa uma adaptação do modelo facial do MediaPipe, com créditos e licença em `assets/img/NOTICE.txt` e `assets/img/mediapipe-license.txt`.
 
-## Run locally
-
-A static site with no build step or runtime packages:
-
-```sh
-python3 -m http.server 8000
-```
-
-- Home and brainstorming board: `index.html`
-- Existing shared/demo styling: `assets/css/warm.css`
-- Brainstorm composition: `assets/css/brainstorm.css`
-- Browser demo interactions: `assets/js/demos.js`
-- Theme highlighting interaction: `assets/js/board.js`
-- Case studies: `cases/violet.html`, `cases/agentic-sdlc.html`
-
-The existing portrait at `profile.jpg` and evidence screenshots remain unchanged.
-
-## Links
-
-- GitHub: https://github.com/JiyuHenko
-- LinkedIn: https://www.linkedin.com/in/jiyu-henko-539253332/
-- Custom Mind: https://www.custommind.com.br/
+As fontes Space Grotesk, Manrope, IBM Plex Mono e Silkscreen são hospedadas localmente, com suas licenças em `assets/fonts/`. Os estudos de caso preservam os registros históricos da Violet. As referências profissionais descrevem minha experiência pessoal e não representam endosso de empresas ou clientes.

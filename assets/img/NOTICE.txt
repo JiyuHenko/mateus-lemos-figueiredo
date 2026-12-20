@@ -1,0 +1,4 @@
+custom-mind.webp is a derivative work based on the MediaPipe canonical face model, by the MediaPipe Authors (Google).
+https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj
+Modified for Custom Mind using custom geometry, smoothing, contour resampling and point-cloud encoding.
+Licensed under Apache License 2.0. See mediapipe-license.txt.
