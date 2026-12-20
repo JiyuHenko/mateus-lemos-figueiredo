@@ -8,7 +8,7 @@ Portfólio sobre desenvolvimento de jogos, mídia em Three.js, engenharia de sof
 
 - O site abre em inglês e lembra a escolha do visitante. O currículo, os estudos de caso e as demonstrações acompanham o idioma selecionado.
 - Passe o cursor ou toque nas nuvens. O controle de pausa congela a animação. A preferência de movimento reduzido mantém a ilustração estática.
-- O botão **Minigame** e o gato no telhado abrem uma partida de 30 segundos. Use as setas do teclado, o mouse ou o toque. O recorde fica no dispositivo.
+- O botão **Minigame** e o gato no telhado abrem uma partida de 30 segundos. No computador, mova o cursor para guiar o gatinho. No celular, arraste o gatinho com o dedo. O recorde fica no dispositivo.
 - O som é opcional. Uma sequência original de notas é sintetizada pela Web Audio API.
 - Os filtros mostram projetos por área. Cada ficha apresenta meu trabalho e os links públicos disponíveis. O filme do Método Pudim é carregado do site do projeto somente quando alguém pede para assistir.
 - No laboratório, os exemplos de Violet, Playwright e Agentic SDLC são fictícios. As simulações rodam no navegador, sem consultar APIs de empregadores, executar o código do editor ou acessar arquivos do visitante.

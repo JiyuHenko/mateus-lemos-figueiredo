@@ -33,14 +33,21 @@
     }
     const lerp = (a,b,t) => a + (b-a)*t;
     const unit = x => Math.min(1,Math.max(0,x));
+    const smooth = x => {
+      const u = unit(x);
+      return u*u*(3-2*u);
+    };
     for (let j = 0; j < rect.height; j++) {
       const y = j+rect.y;
       if (y>stops[row+1][0]) row++;
       const [top,a] = stops[row], [bottom,b] = stops[row+1];
       const v = (y-top)/(bottom-top);
+      // Separate the tips of the wisps before the wind reveals the cropped edge.
+      const tip = 1660 + 43*Math.cos((y-132)*.055) + 26*Math.sin(y*.137);
       for (let i = 0; i < rect.width; i++) {
         const x = i+rect.x, p = (j*rect.width+i)*4;
-        if (y < 72 || (x < 1060 && y < 145) || (x > 1370 && y > 315) || y>408) continue;
+        const base = 408 - 93*smooth((x-1230)/140);
+        if (y < 72 || (x < 1060 && y < 145) || x >= tip || y >= base) continue;
         const r = pixels[p], g = pixels[p+1], blue = pixels[p+2];
         if (r < 50 || (y<195 && g>130) || (x>1460 && (blue<120 || r<blue*.58))) continue;
         const cell = 12*unit((x-500)/1200);
@@ -52,14 +59,16 @@
           const right = lerp((a[k+1]>>shift)&255,(b[k+1]>>shift)&255,v);
           signal = Math.max(signal, Math.abs(pixels[p+c]-lerp(left,right,u)));
         }
-        const density = unit((signal-9)/22)*unit((1715-x)/140)*unit((y-68)/12);
+        const edge = smooth((tip-x)/150);
+        const feather = edge*smooth((base-y)/29)*smooth((y-72)/17);
+        const density = unit((signal-9)/22)*Math.sqrt(feather);
         if (random() > density*.69) continue;
         const z = random(), dust = random()<.072;
-        const spread = dust ? 26 : 1.6;
+        const spread = (dust ? 26 : 1.6) + (1-edge)*22;
         const light = dust ? 1.38 : .91+random()*.27;
         const band = y>340 ? .52 : (x<1060 && y>178 && y<285) ? 1.45 : 1;
         points.push(x+(random()-.5)*spread*1.7,y+(random()-.5)*spread,z,random(),
-          r*light/255,g*light/255,blue*light/255,dust ? .44 : .9,band);
+          r*light/255,g*light/255,blue*light/255,(dust ? .44 : .9)*feather,band);
       }
     }
     return new Float32Array(points);
@@ -91,7 +100,7 @@
       float gust = pointer.z * (1.-smoothstep(0.,115.,d));
       p += (away + vec2(-away.y,away.x)*.4)/max(6.,d)*gust*(10.+depth*32.);
       shade = vec4(tint.rgb*(1.+.08*sin(phase*1.7)+.13*gust),tint.a*life);
-      gl_PointSize = (tint.a < .6 ? 1.65 : 2.1 + depth*1.5) + .5*gust;
+      gl_PointSize = mix(1.65,2.1 + depth*1.5,smoothstep(.44,.9,tint.a)) + .5*gust;
       gl_Position = vec4(p.x/930.-1.,1.-p.y/423.,0.,1.);
     }`;
   const fragment = `
@@ -100,15 +109,15 @@
     varying vec4 shade;
     void main() {
       vec2 p = vec2(gl_FragCoord.x,846.-gl_FragCoord.y);
-      if (p.y > 412. || (p.x > 1374. && p.y > 315.)) discard;
+      float base = mix(412.,315.,smoothstep(1250.,1374.,p.x));
+      if (p.y >= base) discard;
       if (p.x>1480.) {
         vec3 pixel = texture2D(landscape,p/vec2(1860.,846.)).rgb;
-        if (pixel.b < .35 || pixel.r < .18*pixel.b) discard;
+        if (pixel.b < .35 || pixel.r < .18*pixel.b || (p.y > 180. && pixel.r < .33)) discard;
       }
       float radius = length(gl_PointCoord-.5);
       float soft = 1.-smoothstep(.29,.5,radius);
-      float fade = 1.-smoothstep(290.,315.,p.y)*smoothstep(1310.,1374.,p.x);
-      fade *= 1.-smoothstep(396.,412.,p.y);
+      float fade = smoothstep(0.,28.,base-p.y);
       float alpha = shade.a * soft * fade;
       gl_FragColor = vec4(shade.rgb*alpha,alpha);
     }`;

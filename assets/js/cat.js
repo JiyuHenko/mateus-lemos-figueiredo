@@ -7,19 +7,25 @@
     pt: {
       score: 'Estrelas', best: 'Recorde', time: 'Tempo', play: 'Jogar', pause: 'Pausar',
       resume: 'Continuar', replay: 'Jogar de novo', paused: 'Em pausa', end: 'Fim de jogo',
-      record: 'Novo recorde!', help: 'Pegue as estrelas em 30 segundos. Use ← →, mova o mouse ou toque no céu.',
+      record: 'Novo recorde!', goal: 'Pegue as estrelas em 30 segundos.',
+      mouse: 'Mova o cursor para guiar o gatinho.', touch: 'Arraste o gatinho com o dedo.',
+      both: 'Mova o cursor ou arraste o gatinho com o dedo.',
       scene: 'Gato preto em um telhado sob uma chuva de estrelas.', caught: n => n === 1 ? '1 estrela' : n + ' estrelas'
     },
     en: {
       score: 'Stars', best: 'Best', time: 'Time', play: 'Play', pause: 'Pause',
       resume: 'Resume', replay: 'Play again', paused: 'Paused', end: 'Time’s up',
-      record: 'New high score!', help: 'Catch stars in 30 seconds. Use ← →, move your mouse or tap the sky.',
+      record: 'New high score!', goal: 'Catch stars in 30 seconds.',
+      mouse: 'Move your cursor to guide the cat.', touch: 'Drag the cat with your finger.',
+      both: 'Move your cursor or drag the cat with your finger.',
       scene: 'A black cat on a rooftop under falling stars.', caught: n => n === 1 ? '1 star' : n + ' stars'
     },
     es: {
       score: 'Estrellas', best: 'Récord', time: 'Tiempo', play: 'Jugar', pause: 'Pausar',
       resume: 'Continuar', replay: 'Volver a jugar', paused: 'En pausa', end: '¡Se acabó el tiempo!',
-      record: '¡Nuevo récord!', help: 'Atrapa estrellas durante 30 segundos. Usa las flechas ← →, mueve el ratón o toca el cielo.',
+      record: '¡Nuevo récord!', goal: 'Atrapa estrellas durante 30 segundos.',
+      mouse: 'Mueve el cursor para guiar al gatito.', touch: 'Arrastra al gatito con el dedo.',
+      both: 'Mueve el cursor o arrastra al gatito con el dedo.',
       scene: 'Un gato negro en un tejado bajo una lluvia de estrellas.', caught: n => n === 1 ? '1 estrella' : n + ' estrellas'
     }
   };
@@ -203,6 +209,8 @@
 
   window.startCatGame = function (container, lang) {
     const t = copy[lang] || copy.pt;
+    const touch = navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches;
+    let hint = !touch ? t.mouse : matchMedia('(any-pointer: fine)').matches ? t.both : t.touch;
     const root = document.createElement('div');
     root.className = 'rooftops';
     root.lang = lang === 'es' || lang === 'en' ? lang : 'pt-BR';
@@ -218,7 +226,7 @@
         <div class="rt-curtain" role="status"></div>
         <span class="rt-countdown"></span>
       </div>
-      <div class="rt-actions"><span>${t.help}</span><button type="button">${t.play}</button></div>`;
+      <div class="rt-actions"><span>${t.goal} ${hint}</span><button type="button">${t.play}</button></div>`;
     container.replaceChildren(root);
     const [points, record, clock] = root.querySelectorAll('.rt-hud b');
     const curtain = root.querySelector('.rt-curtain');
@@ -228,15 +236,15 @@
     const ctx = canvas.getContext('2d');
     const sky = backdrop();
     const controller = new AbortController();
-    const listen = (el, name, fn) => el.addEventListener(name, fn, { signal: controller.signal });
+    const listen = (el, name, fn, options) => el.addEventListener(name, fn, { ...options, signal: controller.signal });
     let best = 0;
     try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch { /* Storage is optional. */ }
     record.textContent = best;
 
     let state = 'ready', frame, last, time = 0, score = 0, nextDrop = 0, lastX = W/2;
-    let x = W/2, facing = 1, moving = false, caughtAt = -1, target = null;
+    let x = W/2, drawnX = x, facing = 1, caughtAt = -1, target = null, drag = null;
     let stars = [{x:72, y:47}, {x:173, y:112}, {x:236, y:76}], sparks = [];
-    const keys = new Set();
+    const clampX = value => Math.max(12, Math.min(W-12, value));
 
     function draw() {
       ctx.drawImage(sky, 0, 0);
@@ -248,7 +256,10 @@
         sprite(ctx, star, x-6, y-6);
       }
       const jump = time - caughtAt < 0.26 ? Math.round(7*Math.sin((time-caughtAt)*Math.PI/0.26)) : 0;
+      const moving = Math.abs(x-drawnX) > 0.01;
+      if (moving) facing = Math.sign(x-drawnX);
       drawCat(ctx, x, time, moving, facing, jump);
+      drawnX = x;
       sparks.forEach(p => rect(ctx, p.life > 0.2 ? '#fffacc' : '#ffbd60', p.x, p.y, 2, 2));
       const seconds = Math.ceil(SECONDS-time);
       if (clock.textContent !== seconds+'s') clock.textContent = seconds+'s';
@@ -258,12 +269,7 @@
 
     function update(dt) {
       time = Math.min(SECONDS, time + dt);
-      const direction = Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft'));
-      const delta = target === null ? direction*222*dt : Math.sign(target-x)*Math.min(Math.abs(target-x), 305*dt);
-      const oldX = x;
-      x = Math.max(12, Math.min(W-12, x+delta));
-      moving = Math.abs(x-oldX) > 0.01;
-      if (moving) facing = Math.sign(x-oldX);
+      if (target !== null) x += Math.sign(target-x)*Math.min(Math.abs(target-x), 305*dt);
 
       // Keep each drop within running distance of the previous one.
       if (time >= nextDrop) {
@@ -300,7 +306,7 @@
       if (state !== 'running') return;
       cancelAnimationFrame(frame);
       state = finished ? 'done' : 'paused';
-      keys.clear();
+      endDrag();
       target = null;
       canvas.classList.remove('rt-running');
       button.classList.remove('rt-pause');
@@ -334,7 +340,7 @@
       if (state !== 'paused') {
         time = nextDrop = score = 0;
         points.textContent = '0';
-        lastX = x = W/2;
+        lastX = drawnX = x = W/2;
         facing = 1;
         caughtAt = -1;
         stars = [];
@@ -349,26 +355,50 @@
       frame = requestAnimationFrame(tick);
     });
 
-    function aim(e) {
-      if (state !== 'running' || !e.isPrimary) return;
+    function steer(e) {
+      if (state !== 'running' || !e.isPrimary || (drag && drag.id !== e.pointerId)) return;
+      const mouse = e.pointerType === 'mouse';
+      if (mouse ? hint === t.touch : hint === t.mouse) {
+        hint = t.both;
+        root.querySelector('.rt-actions span').textContent = t.goal + ' ' + hint;
+      }
       const bounds = canvas.getBoundingClientRect();
-      keys.clear();
-      target = (e.clientX - bounds.left) * W / bounds.width;
+      const px = (e.clientX - bounds.left) * W / bounds.width;
+      if (mouse) {
+        target = clampX(px);
+      } else if (e.type === 'pointerdown') {
+        // Start on the cat with at least a 48 CSS pixel hit area, even on small phones.
+        const py = (e.clientY - bounds.top) * H / bounds.height;
+        if (Math.abs(px-x) > Math.max(23, 24*W/bounds.width) ||
+            Math.abs(py-(FLOOR-14)) > Math.max(23, 24*H/bounds.height)) return;
+        canvas.setPointerCapture(e.pointerId);
+        drag = { id: e.pointerId, offset: px-x };
+        target = null;
+      } else if (drag) {
+        // Preserve the grab point and track the finger directly, without mouse easing.
+        x = clampX(px-drag.offset);
+      }
     }
-    listen(canvas, 'pointerdown', aim);
-    listen(canvas, 'pointermove', aim);
-    listen(window, 'keydown', e => {
-      if (state !== 'running' || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-      if (e.altKey || e.metaKey || e.ctrlKey) return;
-      e.preventDefault();
-      target = null;
-      keys.add(e.key);
-    });
-    listen(window, 'keyup', e => keys.delete(e.key));
+    function endDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      const { id } = drag;
+      drag = null;
+      if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    }
+    listen(canvas, 'pointerdown', steer);
+    // Keep a captured drag from turning into a browser tap if the dialog closes mid-gesture.
+    listen(canvas, 'touchstart', e => {
+      if (drag && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    listen(canvas, 'pointermove', steer);
+    listen(canvas, 'pointerup', endDrag);
+    listen(canvas, 'pointercancel', endDrag);
+    listen(canvas, 'lostpointercapture', endDrag);
     listen(window, 'blur', () => stop(false));
     listen(document, 'visibilitychange', () => { if (document.hidden) stop(false); });
     draw();
     return () => {
+      endDrag();
       controller.abort();
       cancelAnimationFrame(frame);
       root.remove();
