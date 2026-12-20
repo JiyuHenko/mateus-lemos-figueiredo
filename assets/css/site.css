@@ -141,6 +141,43 @@ dialog h2{font-size:clamp(27px,3vw,38px);margin-bottom:24px;padding-right:42px}
 .project-links>:first-child{background:var(--accent);color:#100e22;border-radius:40px;padding:12px 20px}
 .project-links>:hover{text-decoration:underline}
 
+/* Resume downloads */
+#cv-dialog{width:min(472px,92vw);background:#111022;box-shadow:0 22px 90px #03031788}
+.cv-banner{background:linear-gradient(90deg,#0a0921 4%,#0a0921dc 32%,transparent 82%),url('../img/skyline.webp?v=2') 72% 61%/cover;padding:37px 26px 29px}
+.cv-banner span{font:500 12px var(--mono);color:#e7d8ff}
+.cv-banner h2{margin:5px 0 0;font-size:clamp(30px,7vw,38px)}
+.cv-options{display:grid;gap:12px;padding:22px}
+.cv-languages{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border:1px solid var(--line);border-radius:30px;background:#0b0a19;margin-bottom:6px}
+.cv-languages button{border-radius:25px;color:var(--muted);font-size:14px;font-weight:700;min-height:38px}
+.cv-languages button:hover{color:white}
+.cv-languages [aria-pressed=true]{background:#cfb6ff;color:#17102b}
+.cv-options a{display:flex;align-items:center;gap:14px;padding:17px 18px;border:1px solid #bda8ff40;background:#1b1830;border-radius:16px}
+.cv-options a:hover,.cv-options a:focus-visible{background:#292041;border-color:var(--accent)}
+.cv-icon{width:27px;height:27px;color:var(--accent);stroke-width:1.55}
+[data-cv=full] .cv-icon{color:#ffacc7}
+.cv-options strong,.cv-options small{display:block}
+.cv-options strong{font:700 18px/1.24 var(--display);letter-spacing:-.02em}
+.cv-options small{margin-top:6px;font:500 12px/1.4 var(--mono);color:#c5c0dc}
+.cv-options a>.i:last-child{margin-left:auto;color:#decfff}
+@media(max-width:480px){
+  .cv-banner{padding:32px 18px 24px;text-shadow:0 1px 5px #0a0921,0 0 12px #0a0921}
+  .cv-options{padding:15px;gap:10px}
+  .cv-languages button{font-size:13px;min-height:40px}
+  .cv-options a{padding:15px 12px;gap:10px}
+  .cv-options strong{font-size:16px}
+  .cv-icon{width:22px;height:22px}
+}
+@media(max-height:490px){
+  .cv-banner{padding:16px 20px}
+  .cv-banner span{display:none}
+  .cv-banner h2{font-size:28px;margin:0}
+  .cv-options{padding:12px 16px;gap:8px}
+  .cv-languages{margin:0}
+  .cv-options a{padding-block:9px}
+  .cv-options strong{font-size:16px}
+  .cv-options small{margin-top:3px}
+}
+
 @media (min-width:1900px){
   .hero{min-height:46vw}
 }

@@ -7,6 +7,7 @@ Portfólio sobre desenvolvimento de jogos, mídia em Three.js, engenharia de sof
 ## Como explorar
 
 - O site abre em inglês e lembra a escolha do visitante. O currículo, os estudos de caso e as demonstrações acompanham o idioma selecionado.
+- Em **Currículo**, escolha entre o resumo de 2 páginas e o currículo completo com portfólio de 13 páginas. É possível trocar o idioma do PDF sem mudar o idioma do site.
 - Passe o cursor ou deslize o dedo sobre as nuvens para espalhar as partículas. Elas acompanham o vento e voltam aos poucos. O controle de pausa congela a animação. A preferência de movimento reduzido mantém a ilustração estática.
 - O botão **Minigame** abre uma partida de 30 segundos. No computador, mova o cursor para guiar o gatinho. No celular, arraste o gatinho com o dedo. O recorde fica no dispositivo.
 - O som é opcional. Uma sequência original de notas é sintetizada pela Web Audio API.

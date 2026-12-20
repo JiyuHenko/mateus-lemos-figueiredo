@@ -8,6 +8,8 @@
   const languages = $('#languages');
   const sound = $('#sound');
   const dialog = $('#window');
+  const cvDialog = $('#cv-dialog');
+  const shortResume = code => 'assets/mateus-lemos-' + code + '.pdf?v=2';
   const contents = $('#contents');
   const illustration = $('.illustration');
   const tr = (pt, en, es) => ({pt,en,es})[language];
@@ -30,8 +32,8 @@
     });
     $('#locale').textContent = language.toUpperCase();
     langToggle.setAttribute('aria-label',tr('PT · Idioma', 'EN · Language', 'ES · Idioma'));
-    $$('.resume').forEach(a => a.href = 'assets/mateus-lemos-'+language+'.pdf');
-    $('.dismiss').setAttribute('aria-label',tr('Fechar','Close','Cerrar'));
+    $$('.resume').forEach(a => a.href = shortResume(language));
+    $$('.dismiss').forEach(button => button.setAttribute('aria-label',tr('Fechar','Close','Cerrar')));
     $$('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
     $('.copy-info').textContent = '';
     updateSoundLabel();
@@ -103,6 +105,32 @@
     onScroll();
   }));
 
+  // The PDF language is independent of the visitor's saved site preference.
+  function selectCV(code) {
+    $$('[data-cv-lang]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.cvLang === code));
+    });
+    $('[data-cv="short"]').href = shortResume(code);
+    $('[data-cv="full"]').href = 'assets/mateus-lemos-full-' + code + '.pdf';
+    $$('.cv-code').forEach(label => label.textContent = code.toUpperCase());
+  }
+  $$('[data-cv-lang]').forEach(button => {
+    button.addEventListener('click', () => selectCV(button.dataset.cvLang));
+  });
+  // Keep direct links for modified clicks and browsers without modal support.
+  if (cvDialog.showModal) $$('.resume').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', cvDialog.id);
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectCV(language);
+      cvDialog.showModal();
+      cvDialog.scrollTop = 0;
+      cvDialog.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    });
+  });
+
   function openPanel(trigger) {
     if (!dialog.open) lastTrigger = trigger;
     const { project, demo } = trigger.dataset;
@@ -125,7 +153,7 @@
     }
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
-    $('.dismiss').focus({preventScroll:true});
+    dialog.querySelector('.dismiss').focus({preventScroll:true});
   }
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-project], [data-demo], [data-game]');
@@ -152,12 +180,14 @@
       video.focus({preventScroll:true});
     }
   });
-  $('.dismiss').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', e => {
-    if (e.target !== dialog) return;
-    const {left,right,top,bottom} = dialog.getBoundingClientRect();
-    if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) dialog.close();
-  });
+  for (const panel of [dialog, cvDialog]) {
+    panel.querySelector('.dismiss').addEventListener('click', () => panel.close());
+    panel.addEventListener('click', e => {
+      if (e.target !== panel) return;
+      const {left,right,top,bottom} = panel.getBoundingClientRect();
+      if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) panel.close();
+    });
+  }
   dialog.addEventListener('close', () => {
     disposeGame?.();
     disposeGame = null;
