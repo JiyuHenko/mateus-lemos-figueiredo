@@ -32,7 +32,6 @@
     langToggle.setAttribute('aria-label',tr('PT · Idioma', 'EN · Language', 'ES · Idioma'));
     $$('.resume').forEach(a => a.href = 'assets/mateus-lemos-'+language+'.pdf');
     $('.dismiss').setAttribute('aria-label',tr('Fechar','Close','Cerrar'));
-    $('.cat').setAttribute('aria-label',tr('Jogar','Play','Jugar'));
     $$('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
     $('.copy-info').textContent = '';
     updateSoundLabel();

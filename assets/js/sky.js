@@ -317,7 +317,7 @@
     strokes.length = 0;
     previous = 0;
     if (disabled || reduced.matches || hero.classList.contains('paused') || document.hidden || !visible || !original.naturalWidth) return;
-    if (!clear.src) clear.src = 'assets/img/clear-sky.webp';
+    if (!clear.src) clear.src = 'assets/img/clear-sky.webp?v=2';
     if (!clear.complete || !clear.naturalWidth) return;
     try {
       paint ??= build(clear);

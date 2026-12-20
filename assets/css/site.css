@@ -59,9 +59,6 @@ h1 span{color:var(--accent)}
 #sound b:nth-child(2),#sound b:nth-child(4){height:12px;animation-delay:-.4s}
 #sound b:nth-child(3){height:17px;animation-delay:-.2s}
 #sound[aria-pressed=true] b{animation-name:beat;animation-duration:.72s;animation-iteration-count:infinite}
-.cat{position:absolute;left:83%;width:7%;height:18%;top:57%}
-.cat span{display:block;position:absolute;top:-1em;left:25%;color:#ff9ec6;opacity:0;font-size:23px;transition:.3s}
-.cat:hover span{opacity:1;transform:translateY(-7px)}
 .sparkles{top:var(--bar);height:15%;opacity:.78}
 .sparkles i{position:absolute;background:#ffeaff;box-shadow:0 0 7px #e5acff;width:2px;height:2px;animation:twinkle var(--speed) ease-in-out var(--delay) infinite alternate}
 .sparkles i:nth-child(4n){box-shadow:0 -2px #ffaaff99,0 2px #ffaaff99,-2px 0 #ffaaff99,2px 0 #ffaaff99}
@@ -117,7 +114,7 @@ h2 .star{width:.68em;height:.68em;color:var(--accent)}
 .about p{margin-top:23px;max-width:60ch;font-size:clamp(16px,1.23vw,20px)}
 .about .languages{display:flex;gap:10px;align-items:center;color:var(--accent);font-size:15px}
 .about .toolbox{color:#ddd9f2;font:500 14px/1.8 var(--mono)}
-.contact{background:linear-gradient(0deg,#090a14 0%,#090920aa 58%,#0c0a21bb),url('../img/skyline.webp') 55% 64% / cover;padding-block:clamp(77px,10vw,160px);text-align:center}
+.contact{background:linear-gradient(0deg,#090a14 0%,#090920aa 58%,#0c0a21bb),url('../img/skyline.webp?v=2') 55% 64% / cover;padding-block:clamp(77px,10vw,160px);text-align:center}
 .contact h2,.email,.contacts{justify-content:center}
 .contact h2{font-size:clamp(40px,5.9vw,96px)}
 .email{gap:8px;margin-top:22px;font:500 clamp(17px,2.1vw,36px)/1.25 var(--display);letter-spacing:-.025em}
@@ -146,7 +143,6 @@ dialog h2{font-size:clamp(27px,3vw,38px);margin-bottom:24px;padding-right:42px}
 
 @media (min-width:1900px){
   .hero{min-height:46vw}
-  .cat{top:56%}
 }
 @media(max-width:1150px){
   .wrap{width:89%}
@@ -171,7 +167,6 @@ dialog h2{font-size:clamp(27px,3vw,38px);margin-bottom:24px;padding-right:42px}
   .socials{gap:6px}
   .socials a{width:34px}
   .landscape :is(img,canvas){width:132%;max-width:none;left:-21%}
-  .cat{left:89%;width:9%}
   .landscape:after{background:linear-gradient(0deg,var(--bg),transparent 26%,transparent 62%,#06071a60),linear-gradient(90deg,#09091ee0 10%,#090921bb 39%,transparent 62%)}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lab-list{grid-template-columns:1fr;gap:12px}
@@ -215,7 +210,6 @@ dialog h2{font-size:clamp(27px,3vw,38px);margin-bottom:24px;padding-right:42px}
   .landscape{position:relative;width:100%;height:min(83vw,465px);margin:-9vw 0 0}
   .landscape :is(img,canvas){width:100%;height:100%;left:0;object-fit:cover;object-position:98% center}
   .landscape:after{background:linear-gradient(0deg,var(--bg) 0%,#090a1488 11%,transparent 28%,transparent 67%,#0b0b25 99%)}
-  .cat{left:auto;right:16%;width:13%;height:min(15vw,84px);top:auto;bottom:min(21vw,116px)}
   .hero-bottom{bottom:12px;justify-content:flex-end}
   .explore{display:none}
   .play-tools button{font-size:12px;padding-inline:12px;min-height:38px}
@@ -266,7 +260,7 @@ dialog h2{font-size:clamp(27px,3vw,38px);margin-bottom:24px;padding-right:42px}
   .filters button{padding-inline:4px}
 }
 @media (scripting:none){
-  .filters,.tools,.hero-bottom,.cat,#playground,.dismiss,#copy{display:none}
+  .filters,.tools,.hero-bottom,#playground,.dismiss,#copy{display:none}
   .project .detail{display:block}
   .project button[data-project]:after{content:none}
 }
@@ -312,7 +306,6 @@ html[lang=es] .role{font-size:clamp(17px,1.72vw,31px)}
 @media(min-width:961px) and (max-width:1180px){
   .socials a{width:33px}
   .landscape :is(img,canvas){width:113%;max-width:none;left:-9%}
-  .cat{left:85%}
 }
 .about .education{border-top:1px solid var(--line);padding-top:20px;font-size:15px}
 .education strong{color:var(--text)}
