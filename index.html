@@ -16,11 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/img/skyline.webp?v=2">
-  <link rel="stylesheet" href="assets/css/site.css?v=4">
+  <link rel="stylesheet" href="assets/css/site.css?v=5">
+  <link rel="stylesheet" href="assets/css/cv.css">
   <link rel="stylesheet" href="assets/css/lab.css">
   <script defer src="assets/js/lab.js"></script>
   <script defer src="assets/js/cat.js?v=2"></script>
-  <script defer src="assets/js/site.js?v=3"></script>
+  <script defer src="assets/js/site.js?v=4"></script>
+  <script defer src="assets/js/cv.js"></script>
   <script defer src="assets/js/sky.js?v=4"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mateus Lemos Figueiredo","alternateName":"Jiyu Henko","jobTitle":"Software Engineer","url":"https://jiyuhenko.github.io/mateus-lemos-figueiredo/","sameAs":["https://github.com/JiyuHenko","https://www.linkedin.com/in/jiyu-henko-539253332/"]}</script>
 </head>
@@ -286,18 +288,59 @@
       <button lang="pt-BR" data-cv-lang="pt" aria-pressed="false">Português</button>
       <button lang="es" data-cv-lang="es" aria-pressed="false">Español</button>
     </div>
-    <a data-cv="short" href="assets/mateus-lemos-en.pdf?v=2" download>
+    <button data-cv="short" aria-pressed="true">
       <svg class="i cv-icon" aria-hidden="true"><use href="#file"/></svg>
-      <span><strong data-pt="Currículo resumido" data-es="Currículum breve">Short resume</strong>
-        <small>PDF · <span data-pt="2 páginas" data-es="2 páginas">2 pages</span> · <span class="cv-code">EN</span></small></span>
-      <svg class="i" aria-hidden="true"><use href="#download"/></svg>
-    </a>
-    <a data-cv="full" href="assets/mateus-lemos-full-en.pdf" download>
+      <span>
+        <strong class="cv-long" data-pt="Currículo resumido" data-es="Currículum breve">Short resume</strong>
+        <strong class="cv-brief" data-pt="Resumido" data-es="Breve">Short</strong>
+        <small><span class="cv-long">PDF · </span><span data-pt="2 páginas" data-es="2 páginas">2 pages</span> · <span class="cv-code">EN</span></small>
+      </span>
+      <svg class="i cv-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>
+    </button>
+    <button data-cv="full" aria-pressed="false">
       <svg class="i cv-icon" aria-hidden="true"><use href="#files"/></svg>
-      <span><strong data-pt="Currículo completo e portfólio" data-es="Currículum completo y portafolio">Full CV and portfolio</strong>
-        <small>PDF · <span data-pt="13 páginas" data-es="13 páginas">13 pages</span> · <span class="cv-code">EN</span></small></span>
-      <svg class="i" aria-hidden="true"><use href="#download"/></svg>
-    </a>
+      <span>
+        <strong class="cv-long" data-pt="Currículo completo e portfólio" data-es="Currículum completo y portafolio">Full CV and portfolio</strong>
+        <strong class="cv-brief" data-pt="Completo" data-es="Completo">Full CV</strong>
+        <small><span class="cv-long">PDF · </span><span data-pt="13 páginas" data-es="13 páginas">13 pages</span> · <span class="cv-code">EN</span></small>
+      </span>
+      <svg class="i cv-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>
+    </button>
+  </div>
+  <div class="cv-index">
+    <h3 id="cv-index-title" data-pt="Índice" data-es="Índice">Contents</h3>
+    <div id="cv-outline" role="group" aria-labelledby="cv-index-title"></div>
+  </div>
+  <div class="cv-actions">
+    <a id="cv-download" download><svg class="i" aria-hidden="true"><use href="#download"/></svg><span data-pt="Baixar PDF" data-es="Descargar PDF">Download PDF</span></a>
+    <a id="cv-open" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg><span class="sr" data-pt="Abrir PDF em outra aba" data-es="Abrir PDF en otra pestaña">Open PDF in a new tab</span></a>
+  </div>
+  <div class="cv-view">
+    <div class="cv-toolbar">
+      <div>
+        <button id="cv-prev"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><span class="sr" data-pt="Página anterior" data-es="Página anterior">Previous page</span></button>
+        <div class="cv-count">
+          <span aria-live="polite" aria-atomic="true"><span class="sr" id="cv-page-label" data-pt="Página" data-es="Página">Page</span> <span id="cv-page">1</span> / <span id="cv-total">2</span></span>
+          <svg class="i" aria-hidden="true"><use href="#chevron"/></svg>
+          <select id="cv-jump" aria-labelledby="cv-page-label"></select>
+        </div>
+        <button id="cv-next"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg><span class="sr" data-pt="Próxima página" data-es="Página siguiente">Next page</span></button>
+      </div>
+      <div>
+        <button id="cv-minus"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span class="sr" data-pt="Diminuir zoom" data-es="Reducir zoom">Zoom out</span></button>
+        <button id="cv-fit"><span class="sr" data-pt="Ajustar à largura" data-es="Ajustar al ancho">Fit to width</span><span id="cv-percent">100%</span></button>
+        <button id="cv-plus"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg><span class="sr" data-pt="Aumentar zoom" data-es="Aumentar zoom">Zoom in</span></button>
+      </div>
+      <button id="cv-expand" aria-pressed="false"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg><span class="sr" data-pt="Modo de leitura" data-es="Modo de lectura">Reading mode</span></button>
+    </div>
+    <span class="sr" id="cv-preview-label" data-pt="Prévia do currículo" data-es="Vista previa del currículum">Resume preview</span>
+    <div id="cv-scroll" role="region" aria-labelledby="cv-preview-label" tabindex="0">
+      <div id="cv-pages"></div>
+    </div>
+    <div class="cv-status" role="status">
+      <span id="cv-loading" hidden data-pt="Carregando prévia…" data-es="Cargando vista previa…">Loading preview…</span>
+      <span id="cv-error" hidden data-pt="Não foi possível carregar a prévia. Abra o PDF em outra aba ou baixe o arquivo." data-es="No se pudo cargar la vista previa. Abre el PDF en otra pestaña o descarga el archivo.">Preview unavailable. Open the PDF in a new tab or download the file.</span>
+    </div>
   </div>
 </dialog>
 </body>

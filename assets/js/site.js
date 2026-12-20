@@ -105,32 +105,6 @@
     onScroll();
   }));
 
-  // The PDF language is independent of the visitor's saved site preference.
-  function selectCV(code) {
-    $$('[data-cv-lang]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.cvLang === code));
-    });
-    $('[data-cv="short"]').href = shortResume(code);
-    $('[data-cv="full"]').href = 'assets/mateus-lemos-full-' + code + '.pdf';
-    $$('.cv-code').forEach(label => label.textContent = code.toUpperCase());
-  }
-  $$('[data-cv-lang]').forEach(button => {
-    button.addEventListener('click', () => selectCV(button.dataset.cvLang));
-  });
-  // Keep direct links for modified clicks and browsers without modal support.
-  if (cvDialog.showModal) $$('.resume').forEach(link => {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.setAttribute('aria-controls', cvDialog.id);
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      selectCV(language);
-      cvDialog.showModal();
-      cvDialog.scrollTop = 0;
-      cvDialog.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
-    });
-  });
-
   function openPanel(trigger) {
     if (!dialog.open) lastTrigger = trigger;
     const { project, demo } = trigger.dataset;

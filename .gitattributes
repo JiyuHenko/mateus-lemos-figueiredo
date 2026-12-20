@@ -1,1 +1,2 @@
 *.pdf binary
+assets/vendor/pdfjs/* -text
