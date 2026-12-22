@@ -299,10 +299,16 @@
   window.addEventListener('scroll',release,{passive:true});
 
   const pause = document.querySelector('#motion');
-  let paint, frame, visible = true, disabled = false, time = 0, previous = 0;
+  // Start with the clouds already spread out, without running a warm-up animation.
+  let time = 2.8;
+  let paint, frame, visible = true, disabled = false, previous = 0;
   const clear = new Image();
   clear.alt = '';
   clear.className = 'clear';
+  function useOriginal() {
+    disabled = true;
+    original.classList.remove('pending');
+  }
   function loop(now) {
     if (!previous || now-previous >= 1000/(strokes.length ? 64 : 32)) {
       time += previous ? Math.min(100,now-previous)/1000 : 0;
@@ -316,16 +322,21 @@
     release();
     strokes.length = 0;
     previous = 0;
-    if (disabled || reduced.matches || hero.classList.contains('paused') || document.hidden || !visible || !original.naturalWidth) return;
+    if (disabled || reduced.matches || document.hidden || !visible || !original.naturalWidth) return;
     if (!clear.src) clear.src = 'assets/img/clear-sky.webp?v=2';
     if (!clear.complete || !clear.naturalWidth) return;
     try {
-      paint ??= build(clear);
-      if (!paint) {disabled=true;return;}
-      frame = requestAnimationFrame(loop);
+      if (!paint) {
+        paint = build(clear);
+        if (!paint) return useOriginal();
+        // Draw the particles once, even when the landscape starts paused.
+        paint(time);
+        original.classList.remove('pending');
+      }
+      if (!hero.classList.contains('paused')) frame = requestAnimationFrame(loop);
     } catch {
       // Keep the original illustration if a browser blocks canvas reads.
-      disabled = true;
+      useOriginal();
     }
   }
   pause.addEventListener('click', () => {
@@ -341,4 +352,5 @@
   document.addEventListener('visibilitychange',sync);
   original.addEventListener('load',sync,{once:true});
   clear.addEventListener('load',sync,{once:true});
+  clear.addEventListener('error',useOriginal,{once:true});
 })();

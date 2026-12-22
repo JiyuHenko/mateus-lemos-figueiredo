@@ -8,7 +8,7 @@ Portfólio sobre desenvolvimento de jogos, mídia em Three.js, engenharia de sof
 
 - O site abre em inglês e lembra a escolha do visitante. O currículo, os estudos de caso e as demonstrações acompanham o idioma selecionado.
 - Em **Currículo**, leia o resumo de 2 páginas ou o currículo completo com portfólio de 13 páginas. Use o número da página para ir direto a uma seção, ajuste o zoom ou amplie a área de leitura. O idioma do PDF pode ser alterado sem mudar o idioma do site. O botão de download baixa a versão selecionada.
-- A paisagem começa pausada. Clique em ▶ para animar as nuvens e passe o cursor ou deslize o dedo sobre elas para espalhar as partículas. A preferência de movimento reduzido mantém a ilustração estática.
+- A página abre com as nuvens de partículas já visíveis e pausadas. Clique em ▶ para animá-las e passe o cursor ou deslize o dedo sobre elas para espalhar as partículas. A preferência de movimento reduzido mantém a ilustração estática.
 - O botão **Minigame** abre uma partida de 30 segundos. No computador, mova o cursor para guiar o gatinho. No celular, arraste o gatinho com o dedo. O recorde fica no dispositivo.
 - A música ambiente começa ligada. Se o navegador bloquear a reprodução automática, ela começa na primeira interação com a página. Use o botão de som para silenciá-la.
 - Os filtros mostram projetos por área. Cada ficha apresenta meu trabalho e os links públicos disponíveis. O filme do Método Pudim é carregado do site do projeto somente quando alguém pede para assistir.
