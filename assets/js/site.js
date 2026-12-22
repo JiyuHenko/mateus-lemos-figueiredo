@@ -188,9 +188,11 @@
     copyTimer = setTimeout(() => { status.textContent = ''; }, 3500);
   });
 
-  // A short original arpeggio. Create the audio graph only after a click.
+  // A short original arpeggio.
   function playMusic() {
-    const audio = new AudioContext();
+    let audio;
+    try { audio = new AudioContext(); }
+    catch { sound.hidden = true; return null; }
     const master = audio.createGain();
     master.gain.value = 0.16;
     master.connect(audio.destination);
@@ -222,11 +224,20 @@
         next += 0.405;
       }
     }
-    schedule();
-    const timer = setInterval(schedule, 180);
+    let timer;
+    function syncPlayback() {
+      clearInterval(timer);
+      if (audio.state !== 'running') return;
+      schedule();
+      timer = setInterval(schedule, 180);
+    }
+    audio.onstatechange = syncPlayback;
+    if (document.hidden) audio.suspend();
+    else syncPlayback();
     return {
       audio,
       stop() {
+        audio.onstatechange = null;
         clearInterval(timer);
         master.gain.setTargetAtTime(0,audio.currentTime,0.03);
         setTimeout(() => audio.close(), 160);
@@ -238,12 +249,19 @@
     sound.setAttribute('aria-pressed',String(!!music));
     sound.setAttribute('aria-label', $('#sound-label').textContent + tr(' · Música ambiente', ' · Background music',' · Música de fondo'));
   }
-  if (!window.AudioContext) sound.hidden = true;
+  music = playMusic();
   sound.addEventListener('click', () => {
     if (music) { music.stop(); music = null; }
     else music = playMusic();
     updateSoundLabel();
   });
+  // Browsers may suspend autoplay until the first click, tap or key press.
+  function resumeMusic(event) {
+    if (document.hidden || sound.contains(event.target)) return;
+    if (music?.audio.state === 'suspended') music.audio.resume();
+  }
+  document.addEventListener('click', resumeMusic);
+  document.addEventListener('keydown', resumeMusic);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) music?.audio.suspend();
     else music?.audio.resume();

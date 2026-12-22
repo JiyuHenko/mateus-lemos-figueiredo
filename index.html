@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="assets/css/lab.css">
   <script defer src="assets/js/lab.js"></script>
   <script defer src="assets/js/cat.js?v=2"></script>
-  <script defer src="assets/js/site.js?v=4"></script>
+  <script defer src="assets/js/site.js?v=5"></script>
   <script defer src="assets/js/cv.js"></script>
   <script defer src="assets/js/sky.js?v=4"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mateus Lemos Figueiredo","alternateName":"Jiyu Henko","jobTitle":"Software Engineer","url":"https://jiyuhenko.github.io/mateus-lemos-figueiredo/","sameAs":["https://github.com/JiyuHenko","https://www.linkedin.com/in/jiyu-henko-539253332/"]}</script>
@@ -73,7 +73,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero" aria-labelledby="name">
+  <section class="hero paused" aria-labelledby="name">
     <div class="landscape" aria-hidden="true"><img src="assets/img/skyline.webp?v=2" width="1860" height="846" fetchpriority="high" alt=""></div>
     <div class="sparkles" aria-hidden="true"></div>
     <div class="wrap intro">
@@ -95,8 +95,8 @@
       <a href="#work" class="explore"><svg class="i mouse" aria-hidden="true"><use href="#mouse"/></svg> <span data-pt="Role para explorar" data-es="Desplázate para explorar">Scroll to explore</span></a>
       <div class="play-tools">
         <button data-game class="play"><svg class="i pad" aria-hidden="true"><use href="#pad"/></svg> <span data-pt="Minigame" data-es="Minijuego">Mini game</span></button>
-        <button id="motion" aria-pressed="false"><svg class="i pause" aria-hidden="true"><use href="#pause"/></svg><svg class="i resume-motion" aria-hidden="true"><use href="#resume-motion"/></svg><span class="sr"><span data-pt="Pausar animação" data-es="Pausar animación">Pause animation</span></span></button>
-        <button id="sound" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span id="sound-label">Sound off</span></button>
+        <button id="motion" aria-pressed="true"><svg class="i pause" aria-hidden="true"><use href="#pause"/></svg><svg class="i resume-motion" aria-hidden="true"><use href="#resume-motion"/></svg><span class="sr"><span class="pause" data-pt="Pausar animação" data-es="Pausar animación">Pause animation</span><span class="resume-motion" data-pt="Reproduzir animação" data-es="Reproducir animación">Play animation</span></span></button>
+        <button id="sound" aria-pressed="true"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span id="sound-label">Sound on</span></button>
       </div>
     </div>
   </section>
